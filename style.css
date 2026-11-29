@@ -1878,3 +1878,241 @@ a.level-link:hover {
   font-size: 12px;
   color: var(--text-muted);
 }
+
+/* ===== Level player (lesson.html): cards → quiz → results ===== */
+.lesson-page {
+  max-width: 720px;
+}
+
+.lesson-card {
+  max-width: none;
+  padding: 32px;
+  margin: 0 0 48px;
+  scroll-margin-top: 24px;
+}
+
+.lesson-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 0 0 24px;
+}
+
+/* Progress dots for the cards */
+.lesson-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.lesson-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--surface-raised);
+}
+
+.lesson-dot.on {
+  background: var(--gold-fill);
+}
+
+.lesson-title {
+  font-size: 34px;
+  line-height: 1.15;
+  margin: 0 0 20px;
+}
+
+.lesson-body {
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.lesson-body p {
+  margin: 0 0 14px;
+}
+
+.lesson-body ul {
+  margin: 0 0 14px;
+  padding-left: 20px;
+}
+
+.lesson-body li {
+  margin: 0 0 6px;
+}
+
+.lesson-body strong {
+  color: var(--gold);
+}
+
+/* Back / Next row */
+.lesson-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+
+/* ===== Quiz ===== */
+.lesson-question {
+  font-family: var(--font-body);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 0 0 20px;
+}
+
+.quiz-options {
+  display: grid;
+  gap: 10px;
+}
+
+.quiz-option {
+  font-family: var(--font-body);
+  font-size: 15px;
+  text-align: left;
+  color: var(--text);
+  background: var(--surface-raised);
+  border: 2px solid transparent;
+  border-radius: var(--radius-control);
+  padding: 14px 16px;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.quiz-option:hover:not(:disabled) {
+  border-color: var(--gold);
+}
+
+.quiz-option:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.quiz-option.correct {
+  border-color: var(--gain);
+  opacity: 1;
+}
+
+.quiz-option.correct::after {
+  content: "  ✓";
+  color: var(--gain);
+  font-weight: 700;
+}
+
+.quiz-option.wrong {
+  border-color: var(--loss);
+  opacity: 1;
+}
+
+.quiz-option.wrong::after {
+  content: "  ✗";
+  color: var(--loss);
+  font-weight: 700;
+}
+
+.quiz-feedback {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.quiz-feedback p {
+  margin: 0 0 14px;
+  line-height: 1.6;
+}
+
+.quiz-verdict {
+  font-weight: 700;
+  font-size: 17px;
+}
+
+/* ===== Results ===== */
+.result {
+  text-align: center;
+}
+
+.result-stars {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 12px 0 16px;
+}
+
+.result-star {
+  font-size: 44px;
+  line-height: 1;
+  color: var(--surface-raised);
+}
+
+.result-star.on {
+  color: var(--gold-fill);
+}
+
+.result .greeting {
+  margin-bottom: 12px;
+}
+
+.result-score {
+  font-family: var(--font-number);
+  color: var(--text-muted);
+  margin: 0 0 24px;
+}
+
+.result-btn {
+  display: inline-block;
+  margin: 0 0 16px;
+}
+
+.result-note {
+  margin: 0 0 16px;
+  color: var(--text-muted);
+}
+
+.result-mission {
+  text-align: left;
+  background: var(--surface-raised);
+  border-radius: var(--radius-control);
+  padding: 16px 20px;
+  margin: 8px 0 8px;
+}
+
+.result-mission p {
+  margin: 0 0 8px;
+}
+
+.result-actions {
+  justify-content: center;
+}
+
+.lesson-sources {
+  text-align: left;
+  margin-top: 28px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.lesson-sources summary {
+  cursor: pointer;
+}
+
+.lesson-sources ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+}
+
+.lesson-sources a {
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  .lesson-card {
+    padding: 22px;
+  }
+
+  .lesson-title {
+    font-size: 28px;
+  }
+}

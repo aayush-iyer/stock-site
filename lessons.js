@@ -14,7 +14,7 @@ const WORLDS = [
 
 const LESSONS = [
   // --- World 1: Money basics ---
-  { id: "budgeting", world: "money", minutes: 5, ready: false,
+  { id: "budgeting", world: "money", minutes: 5, ready: true,
     title: "Needs, wants and budgeting",
     summary: "Telling needs from wants, and a simple way to plan where your money goes each month." },
   { id: "emergency-fund", world: "money", minutes: 4, ready: false,
