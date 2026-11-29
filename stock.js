@@ -197,7 +197,7 @@ async function selectRange(range) {
   currentRange = range;
 
   // Highlight the selected button straight away
-  document.querySelectorAll(".range-btn").forEach((btn) => {
+    document.querySelectorAll(".range-btn[data-range]").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.range === range);
   });
 
@@ -364,7 +364,7 @@ function drawChart(points, range) {
 
 // One listener for all range buttons (they live inside the quote card)
 quoteResult.addEventListener("click", (event) => {
-  const button = event.target.closest(".range-btn");
+    const button = event.target.closest(".range-btn[data-range]");   // only the chart's range buttons
   if (button && currentSymbol) {
     selectRange(button.dataset.range);
   }

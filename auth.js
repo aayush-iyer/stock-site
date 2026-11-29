@@ -23,9 +23,9 @@ function renderAccountNav(user) {
   }
 
   if (user) {
-    box.innerHTML = `<span class="account-name"></span><button type="button" class="nav-link logout-btn">Log out</button>`;
-    box.querySelector(".account-name").textContent = displayNameOf(user);   // textContent = safe
+    box.innerHTML = `<a href="account.html" class="account-name" title="Account settings"></a><button type="button" class="nav-link logout-btn">Log out</button>`;    box.querySelector(".account-name").textContent = displayNameOf(user);   // textContent = safe
     box.querySelector(".logout-btn").addEventListener("click", async () => {
+     if (typeof flushSync === "function") await flushSync();   // save anything not yet saved
       await sb.auth.signOut();
       window.location.href = "index.html";
     });
