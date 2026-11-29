@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn · The Trading Room</title>
+
+    <!-- Fonts: Cormorant Garamond (headings), Fraunces (numbers), Lato (text) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Fraunces:opsz,wght@9..144,400&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="theme.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-client.js" defer></script><script src="auth.js" defer></script><script src="sync.js" defer></script>
+    <script src="lessons.js" defer></script>
+    <script src="learn.js" defer></script>
+  </head>
+  <body>
+
+    <!-- ===== Top navigation bar ===== -->
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="index.html" class="logo">The Trading Room</a>
+        <nav class="nav" aria-label="Main">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="markets.html" class="nav-link">Markets</a>
+          <a href="portfolio.html" class="nav-link">Portfolio</a>
+          <a href="learn.html" class="nav-link active" aria-current="page">Learn</a>
+          <a href="#" class="nav-link">Challenges</a>
+          <button type="button" class="theme-toggle" aria-label="Switch theme">☀</button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ===== Learn: level map ===== -->
+    <main class="container">
+      <div class="markets-head">
+        <p class="label">Learn</p>
+        <h1 class="greeting">Level up your money skills</h1>
+        <p class="markets-intro">Each level is one idea in a few short cards, then a 5-question quiz. Get 3 right to pass and unlock the next level. Get all 5 for three stars.</p>
+      </div>
+
+      <!-- Your totals (filled in by learn.js) -->
+      <div class="summary-grid learn-stats">
+        <div class="card summary-card">
+          <p class="label">XP</p>
+          <p id="xp-total" class="summary-number">0</p>
+          <p class="summary-sub">10 XP for every star</p>
+        </div>
+        <div class="card summary-card">
+          <p class="label">Stars</p>
+          <p id="stars-total" class="summary-number">0</p>
+          <p class="summary-sub">Replay a level to improve your stars</p>
+        </div>
+        <div class="card summary-card">
+          <p class="label">Levels passed</p>
+          <p id="levels-done" class="summary-number">0</p>
+          <p class="summary-sub">Across all three worlds</p>
+        </div>
+      </div>
+
+      <!-- The three worlds and their levels (filled in by learn.js) -->
+      <div id="level-map" class="level-map"></div>
+
+      <p class="learn-note">Lessons explain how things work. They're not financial advice about what you personally should buy or sell.</p>
+    </main>
+
+  </body>
+</html>
