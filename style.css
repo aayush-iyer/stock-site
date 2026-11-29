@@ -1560,3 +1560,133 @@ body {
 .btn-danger:hover {
   filter: brightness(1.08);
 }
+
+/* ===== Log in / Sign up page ===== */
+.auth-page {
+  display: flex;
+  justify-content: center;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+  margin: 24px 0 48px;
+}
+
+.auth-tabs .range-btn {
+  flex: 1;
+}
+
+.auth-form {
+  margin-top: 8px;
+}
+
+.auth-field {
+  margin-bottom: 14px;
+}
+
+.auth-field label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+/* Text boxes here use the normal text font, not the number font */
+.auth-field .trade-input {
+  font-family: var(--font-body);
+  font-size: 16px;
+}
+
+.auth-hint {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.link-btn {
+  display: block;
+  margin: 12px auto 0;
+  padding: 4px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--gold);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.link-btn:hover {
+  text-decoration: underline;
+}
+
+.auth-message {
+  min-height: 20px;
+  margin: 12px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.auth-message.error {
+  color: var(--loss);
+}
+
+.auth-message.ok {
+  color: var(--gain);
+}
+
+.auth-privacy {
+  margin: 20px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* ===== Account in the nav bar (Log in / your name + Log out) ===== */
+.account-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 8px;
+  padding-left: 12px;
+  border-left: 1px solid var(--border);
+}
+
+.account-name {
+  max-width: 120px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--gold);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* "Log out" is a button styled to look like the other nav links */
+.logout-btn {
+  font-family: var(--font-body);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.login-link {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+/* On small screens, hide the name to save space (Log out stays) */
+@media (max-width: 600px) {
+  .account-name {
+    display: none;
+  }
+
+  .account-nav {
+    margin-left: 0;
+    padding-left: 0;
+    border-left: none;
+  }
+}

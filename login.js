@@ -1,0 +1,121 @@
+// ===== Log in / Sign up page =====
+// Uses Supabase Auth (the `sb` client from supabase-client.js).
+// Supabase stores passwords securely; this page never saves them anywhere itself.
+
+const authForm = document.querySelector("#auth-form");
+const authTabs = document.querySelector("#auth-tabs");
+const nameRow = document.querySelector("#name-row");
+const nameInput = document.querySelector("#auth-name");
+const emailInput = document.querySelector("#auth-email");
+const passwordInput = document.querySelector("#auth-password");
+const submitBtn = document.querySelector("#auth-submit");
+const forgotBtn = document.querySelector("#forgot-btn");
+const authMessage = document.querySelector("#auth-message");
+
+let mode = "login";   // "login" or "signup"
+
+function showMessage(text, type) {
+  authMessage.textContent = text;
+  authMessage.className = `auth-message ${type || ""}`;
+}
+
+// Switch between the Log in and Sign up versions of the form
+function setMode(newMode) {
+  mode = newMode;
+  authTabs.querySelectorAll(".range-btn").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.mode === mode);
+    btn.setAttribute("aria-pressed", btn.dataset.mode === mode);
+  });
+  nameRow.hidden = mode !== "signup";
+  forgotBtn.hidden = mode === "signup";
+  submitBtn.textContent = mode === "signup" ? "Create account" : "Log in";
+  passwordInput.autocomplete = mode === "signup" ? "new-password" : "current-password";
+  showMessage("");
+}
+
+authTabs.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-mode]");
+  if (button) setMode(button.dataset.mode);
+});
+
+// Turn Supabase's technical messages into friendly ones
+function friendlyError(error) {
+  const text = (error && error.message) || "";
+  if (/invalid login credentials/i.test(text)) return "That email and password don't match. Try again, or reset your password.";
+  if (/email not confirmed/i.test(text)) return "Please confirm your email first: check your inbox (and spam folder) for the link.";
+  if (/already registered/i.test(text)) return "There's already an account with this email. Try logging in instead.";
+  if (/rate limit|too many/i.test(text)) return "Too many attempts just now. Please wait a few minutes and try again.";
+  if (/password/i.test(text) && /characters|weak|short/i.test(text)) return "Please choose a stronger password (at least 8 characters).";
+  return text || "Something went wrong. Please try again.";
+}
+
+authForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const email = emailInput.value.trim();
+  const password = passwordInput.value;
+
+  if (!email || !password) {
+    showMessage("Please enter your email and password.", "error");
+    return;
+  }
+
+  submitBtn.disabled = true;
+  try {
+    if (mode === "signup") {
+      const name = nameInput.value.trim();
+      if (!name) throw new Error("Please enter your first name.");
+      if (password.length < 8) throw new Error("Please choose a password with at least 8 characters.");
+
+      const { data, error } = await sb.auth.signUp({
+        email,
+        password,
+        options: {
+          data: { display_name: name },
+          emailRedirectTo: new URL("index.html", window.location.href).href,
+        },
+      });
+      if (error) throw error;
+
+      if (data.session) {
+        window.location.href = "index.html";   // signed in straight away
+      } else {
+        showMessage(`Almost there! We've sent a confirmation link to ${email}. Open it to finish creating your account.`, "ok");
+        authForm.reset();
+      }
+    } else {
+      const { error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) throw error;
+      window.location.href = "index.html";
+    }
+  } catch (error) {
+    showMessage(friendlyError(error), "error");
+  } finally {
+    submitBtn.disabled = false;
+  }
+});
+
+// Forgot password: Supabase emails a link to reset.html
+forgotBtn.addEventListener("click", async () => {
+  const email = emailInput.value.trim();
+  if (!email) {
+    showMessage("Type your email above first, then click \"Forgot your password?\" again.", "error");
+    return;
+  }
+  forgotBtn.disabled = true;
+  try {
+    const { error } = await sb.auth.resetPasswordForEmail(email, {
+      redirectTo: new URL("reset.html", window.location.href).href,
+    });
+    if (error) throw error;
+    showMessage("If there's an account for that email, we've sent a link to reset your password.", "ok");
+  } catch (error) {
+    showMessage(friendlyError(error), "error");
+  } finally {
+    forgotBtn.disabled = false;
+  }
+});
+
+// Already logged in? Go straight to the home page
+sb.auth.getSession().then(({ data }) => {
+  if (data.session) window.location.href = "index.html";
+});
