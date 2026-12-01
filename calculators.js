@@ -159,3 +159,79 @@ function updateGoal() {
 
 document.getElementById("goal-form").addEventListener("input", updateGoal);
 updateGoal();
+
+// ===== 3. Fee impact =====
+// A yearly fee is taken off the return, so the money grows at (return − fee) instead.
+let feeChart = null;
+
+function updateFee() {
+  const start = readNumber("fi-start", 0);
+  const monthly = readNumber("fi-monthly", 0);
+  const yearlyReturn = readNumber("fi-return", 0);
+  const years = Math.round(readNumber("fi-years", 1));
+  const feeA = readNumber("fi-fee-low", 0);
+  const feeB = readNumber("fi-fee-high", 0);
+  const lowFee = Math.min(feeA, feeB);
+  const highFee = Math.max(feeA, feeB);
+
+  const lowRows = growth(start, monthly, yearlyReturn - lowFee, years);
+  const highRows = growth(start, monthly, yearlyReturn - highFee, years);
+  const lowEnd = lowRows[lowRows.length - 1].balance;
+  const highEnd = highRows[highRows.length - 1].balance;
+  const paidIn = lowRows[lowRows.length - 1].paidIn;
+  const cost = lowEnd - highEnd;
+
+  document.getElementById("fi-low-label").textContent = `With a ${lowFee}% fee`;
+  document.getElementById("fi-high-label").textContent = `With a ${highFee}% fee`;
+  document.getElementById("fi-low").textContent = money(lowEnd);
+  document.getElementById("fi-high").textContent = money(highEnd);
+  document.getElementById("fi-cost").textContent = money(cost);
+
+  document.getElementById("fi-note").textContent = cost > 0 && lowEnd > 0
+    ? `That's ${Math.round((cost / lowEnd) * 100)}% less money at the end, from the same ${money(paidIn)} put in.`
+    : "Set two different fees to see the gap.";
+
+  drawFeeChart(lowRows, highRows, lowFee, highFee);
+}
+
+function drawFeeChart(lowRows, highRows, lowFee, highFee) {
+  const c = chartColours();
+
+  if (feeChart) feeChart.destroy();
+  feeChart = new Chart(document.getElementById("fi-chart"), {
+    type: "line",
+    data: {
+      labels: lowRows.map((r) => (r.year === 0 ? "Start" : `Year ${r.year}`)),
+      datasets: [
+        { label: `${lowFee}% fee`, data: lowRows.map((r) => r.balance), borderColor: c.gold, backgroundColor: c.gold, borderWidth: 2, pointRadius: 0, tension: 0.25 },
+        { label: `${highFee}% fee`, data: highRows.map((r) => r.balance), borderColor: c.muted, backgroundColor: c.muted, borderWidth: 2, borderDash: [6, 4], pointRadius: 0, tension: 0.25 },
+      ],
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: "index", intersect: false },
+      plugins: {
+        legend: { labels: { color: c.text, boxWidth: 12 } },
+        tooltip: {
+          backgroundColor: c.raised,
+          borderColor: c.gold,
+          borderWidth: 1,
+          padding: 10,
+          cornerRadius: 10,
+          titleColor: c.gold,
+          bodyColor: c.text,
+          callbacks: { label: (item) => `${item.dataset.label}: ${money(item.parsed.y)}` },
+        },
+      },
+      scales: {
+        x: { grid: { display: false }, ticks: { color: c.muted, maxRotation: 0, autoSkip: true, maxTicksLimit: 8 } },
+        y: { grid: { color: c.border }, ticks: { color: c.muted, callback: (value) => money(value) } },
+      },
+    },
+  });
+}
+
+document.getElementById("fee-form").addEventListener("input", updateFee);
+window.addEventListener("themechange", updateFee);
+updateFee();

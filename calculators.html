@@ -131,6 +131,63 @@
         <p class="calc-small">For goals under about 3 years away, keep the money safe in savings accounts, T-bills or SSBs, so use a low return here. <a class="glossary-link" href="lesson.html?id=money-goals">Level: Setting money goals →</a></p>
       </section>
 
+      
+      <!-- ===== 3. Fee impact ===== -->
+      <section class="card calc-card" aria-labelledby="fi-title">
+        <h2 id="fi-title" class="calc-title">Fee impact</h2>
+        <p class="calc-intro">Compare two funds that invest the same way but charge different yearly fees, and see what the gap costs you over time.</p>
+
+        <form id="fee-form" class="calc-form calc-form-6" onsubmit="return false">
+          <label class="calc-field">
+            <span>Starting amount (S$)</span>
+            <input id="fi-start" type="number" inputmode="decimal" min="0" max="10000000" step="100" value="0">
+          </label>
+          <label class="calc-field">
+            <span>Monthly top-up (S$)</span>
+            <input id="fi-monthly" type="number" inputmode="decimal" min="0" max="100000" step="50" value="300">
+          </label>
+          <label class="calc-field">
+            <span>Return before fees (%)</span>
+            <input id="fi-return" type="number" inputmode="decimal" min="-10" max="20" step="0.5" value="7">
+          </label>
+          <label class="calc-field">
+            <span>Years</span>
+            <input id="fi-years" type="number" inputmode="numeric" min="1" max="50" step="1" value="30">
+          </label>
+          <label class="calc-field">
+            <span>Low fee (% a year)</span>
+            <input id="fi-fee-low" type="number" inputmode="decimal" min="0" max="5" step="0.05" value="0.2">
+          </label>
+          <label class="calc-field">
+            <span>High fee (% a year)</span>
+            <input id="fi-fee-high" type="number" inputmode="decimal" min="0" max="5" step="0.05" value="1.8">
+          </label>
+        </form>
+
+        <div class="calc-results">
+          <div>
+            <p id="fi-low-label" class="calc-label">With the low fee</p>
+            <p id="fi-low" class="calc-number">—</p>
+          </div>
+          <div>
+            <p id="fi-high-label" class="calc-label">With the high fee</p>
+            <p id="fi-high" class="calc-number">—</p>
+          </div>
+          <div>
+            <p class="calc-label">The higher fee costs you</p>
+            <p id="fi-cost" class="calc-number down">—</p>
+          </div>
+        </div>
+
+        <p id="fi-note" class="calc-note"></p>
+
+        <div class="calc-chart-wrap">
+          <canvas id="fi-chart" role="img" aria-label="Line chart comparing how the money grows with the low fee and the high fee"></canvas>
+        </div>
+
+        <p class="calc-small">Fees are taken off the return each year, and the return is assumed to be the same every year. Check a fund's total yearly cost, including platform fees, not just the headline fee. <a class="glossary-link" href="lesson.html?id=fees">Level: Fees matter more than you think →</a></p>
+      </section>
+
       <p class="learn-note">Calculators show how the maths works. They're not financial advice about what you personally should buy or sell.</p>
     </main>
 

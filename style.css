@@ -2278,3 +2278,14 @@ a.level-link:hover {
     height: 220px;
   }
 }
+
+/* Fee impact: six inputs fit as 3 + 3 (2 + 2 + 2 on phones) */
+.calc-form-6 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 760px) {
+  .calc-form-6 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
