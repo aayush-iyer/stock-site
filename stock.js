@@ -470,6 +470,17 @@ const STAT_INFO = {
   beta: "Beta shows how much a stock tends to move compared with the overall market. 1 means it moves about as much as the market; above 1 means bigger swings; below 1 means calmer.",
 };
 
+// Which glossary entry each ⓘ links to (glossary.html#<id>)
+const GLOSSARY_IDS = {
+  marketCap: "market-cap",
+  pe: "pe-ratio",
+  eps: "eps",
+  high52: "52-week-range",
+  low52: "52-week-range",
+  dividend: "dividend-yield",
+  beta: "beta",
+};       
+
 // Show or hide an explanation when an ⓘ button is clicked
 quoteResult.addEventListener("click", (event) => {
   const button = event.target.closest(".info-btn");
@@ -486,7 +497,12 @@ quoteResult.addEventListener("click", (event) => {
   }
 
   box.dataset.term = term;
-  box.textContent = STAT_INFO[term];
+    box.textContent = STAT_INFO[term] + " ";
+  const more = document.createElement("a");
+  more.className = "explain-more";
+  more.href = `glossary.html#${GLOSSARY_IDS[term]}`;
+  more.textContent = "More in the glossary →";
+  box.appendChild(more);
   box.hidden = false;
 });
 

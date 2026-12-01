@@ -87,6 +87,50 @@
         <p class="calc-small">Assumes the return is the same every year and is added monthly. Real returns go up and down, and fees and inflation lower what you keep. <a class="glossary-link" href="lesson.html?id=compounding">Level: The power of compounding →</a></p>
       </section>
 
+      <!-- ===== 2. Goal planner ===== -->
+      <section class="card calc-card" aria-labelledby="gp-title">
+        <h2 id="gp-title" class="calc-title">Goal planner</h2>
+        <p class="calc-intro">Pick a goal, like a holiday, a wedding or a home deposit, and see how much to save each month to get there.</p>
+
+        <form id="goal-form" class="calc-form" onsubmit="return false">
+          <label class="calc-field">
+            <span>Goal (S$)</span>
+            <input id="gp-goal" type="number" inputmode="decimal" min="0" max="10000000" step="500" value="20000">
+          </label>
+          <label class="calc-field">
+            <span>Already saved (S$)</span>
+            <input id="gp-saved" type="number" inputmode="decimal" min="0" max="10000000" step="100" value="2000">
+          </label>
+          <label class="calc-field">
+            <span>Yearly return (%)</span>
+            <input id="gp-return" type="number" inputmode="decimal" min="0" max="20" step="0.5" value="3">
+          </label>
+          <label class="calc-field">
+            <span>Years to go</span>
+            <input id="gp-years" type="number" inputmode="numeric" min="1" max="50" step="1" value="5">
+          </label>
+        </form>
+
+        <div class="calc-results">
+          <div>
+            <p class="calc-label">Save each month</p>
+            <p id="gp-monthly" class="calc-number">—</p>
+          </div>
+          <div>
+            <p class="calc-label">Money you put in</p>
+            <p id="gp-paid" class="calc-number">—</p>
+          </div>
+          <div>
+            <p class="calc-label">Growth does the rest</p>
+            <p id="gp-growth" class="calc-number up">—</p>
+          </div>
+        </div>
+
+        <p id="gp-note" class="calc-note"></p>
+
+        <p class="calc-small">For goals under about 3 years away, keep the money safe in savings accounts, T-bills or SSBs, so use a low return here. <a class="glossary-link" href="lesson.html?id=money-goals">Level: Setting money goals →</a></p>
+      </section>
+
       <p class="learn-note">Calculators show how the maths works. They're not financial advice about what you personally should buy or sell.</p>
     </main>
 

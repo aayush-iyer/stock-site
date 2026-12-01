@@ -112,3 +112,50 @@ function drawCompoundChart(rows) {
 document.getElementById("compound-form").addEventListener("input", updateCompound);
 window.addEventListener("themechange", updateCompound);
 updateCompound();
+
+// ===== 2. Goal planner =====
+// How much to save each month (at the end of each month) to reach a goal, given what you've already saved.
+// Uses the same monthly growth as the compound calculator, so the two always agree.
+function monthlyNeeded(goal, saved, yearlyReturn, years) {
+  const months = years * 12;
+  const rate = yearlyReturn / 100 / 12;
+  if (rate === 0) return (goal - saved) / months;
+  const grow = Math.pow(1 + rate, months);
+  return (goal - saved * grow) * rate / (grow - 1);
+}
+
+function updateGoal() {
+  const goal = readNumber("gp-goal", 0);
+  const saved = readNumber("gp-saved", 0);
+  const yearlyReturn = readNumber("gp-return", 0);
+  const years = Math.round(readNumber("gp-years", 1));
+
+  const monthly = monthlyNeeded(goal, saved, yearlyReturn, years);
+  const cashMonthly = monthlyNeeded(goal, saved, 0, years);
+  const monthlyEl = document.getElementById("gp-monthly");
+  const paidEl = document.getElementById("gp-paid");
+  const growthEl = document.getElementById("gp-growth");
+  const note = document.getElementById("gp-note");
+
+  if (monthly <= 0) {
+    // Already enough: what you've saved will reach the goal on its own
+    const rows = growth(saved, 0, yearlyReturn, years);
+    monthlyEl.textContent = money(0);
+    paidEl.textContent = money(saved);
+    growthEl.textContent = money(Math.max(rows[rows.length - 1].balance - saved, 0));
+    note.textContent = `Good news: what you've already saved should reach ${money(goal)} on its own at this return.`;
+    return;
+  }
+
+  const paidIn = saved + monthly * years * 12;
+  monthlyEl.textContent = money(monthly);
+  paidEl.textContent = money(paidIn);
+  growthEl.textContent = money(Math.max(goal - paidIn, 0));
+
+  note.textContent = yearlyReturn > 0
+    ? `Keeping it all in cash at 0%, you'd need about ${money(cashMonthly)} a month instead, ${money(cashMonthly - monthly)} more.`
+    : "At 0% the goal is simply split evenly over the months. Try a small return to see how growth helps.";
+}
+
+document.getElementById("goal-form").addEventListener("input", updateGoal);
+updateGoal();
