@@ -2365,3 +2365,87 @@ a.level-link:hover {
     padding: 16px 0 0;
   }
 }
+
+/* ===== Challenges page ===== */
+.ch-group {
+  margin: 0 0 40px;
+}
+
+.ch-group-blurb {
+  margin: -4px 0 16px;
+  color: var(--text-muted);
+}
+
+.ch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.ch-card {
+  max-width: none;
+  margin: 0;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+}
+
+.ch-card.is-done {
+  box-shadow: 0 0 0 1px var(--gold);
+}
+
+.ch-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 0 10px;
+}
+
+.ch-badge {
+  font-size: 28px;
+  line-height: 1;
+}
+
+.ch-card:not(.is-done) .ch-badge {
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+
+.ch-name {
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-weight: 500;
+  margin: 0 0 4px;
+}
+
+.ch-goal {
+  margin: 0 0 16px;
+  font-size: 14px;
+  color: var(--text-muted);
+  flex: 1;
+}
+
+.ch-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--surface-raised);
+  overflow: hidden;
+}
+
+.ch-bar span {
+  display: block;
+  height: 100%;
+  background: var(--gold);
+  border-radius: 3px;
+}
+
+.ch-status {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.ch-status.done {
+  color: var(--gold);
+  font-weight: 700;
+}
