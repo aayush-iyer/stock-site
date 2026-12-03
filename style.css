@@ -2449,3 +2449,14 @@ a.level-link:hover {
   color: var(--gold);
   font-weight: 700;
 }
+
+/* Badge earned pop-up (challenge-watcher.js) */
+.badge-toast {
+  max-width: calc(100vw - 32px);
+  text-align: center;
+  text-decoration: none;
+}
+
+.badge-toast strong {
+  color: var(--gold);
+}

@@ -16,6 +16,7 @@ function getPins() {
 
 function savePins(pins) {
   localStorage.setItem(PIN_KEY, JSON.stringify(pins));
+  window.dispatchEvent(new CustomEvent("pinchange"));   // lets challenges notice new pins
 }
 
 function isPinned(symbol) {
