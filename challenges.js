@@ -184,3 +184,25 @@ function challengeXP() {
   const earned = getEarned();
   return CHALLENGES.reduce((sum, challenge) => sum + (earned[challenge.id] ? challenge.xp : 0), 0);
 }
+
+// ===== Investor levels: all your XP (Learn levels + badges) adds up to a level =====
+const LEVELS = [
+  { level: 1, name: "Beginner",        xp: 0 },
+  { level: 2, name: "Saver",           xp: 100 },
+  { level: 3, name: "Planner",         xp: 300 },
+  { level: 4, name: "Investor",        xp: 600 },
+  { level: 5, name: "Strategist",      xp: 1000 },
+  { level: 6, name: "Master Investor", xp: 1600 },
+];
+
+function allXP() {
+  return totalXP() + challengeXP();
+}
+
+// Your level for an XP total, plus how far you are towards the next one
+function levelFor(xp) {
+  const current = [...LEVELS].reverse().find((l) => xp >= l.xp);
+  const next = LEVELS.find((l) => l.xp > xp) || null;
+  const progress = next ? (xp - current.xp) / (next.xp - current.xp) : 1;
+  return { ...current, next, progress };
+}

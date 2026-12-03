@@ -6,6 +6,24 @@ function renderChallenges() {
   const learnXP = totalXP();
   const badgeXP = challengeXP();
 
+  // Your investor level
+  const xp = learnXP + badgeXP;
+  const level = levelFor(xp);
+  document.querySelector("#level-card").innerHTML = `
+    <div class="level-head">
+      <span class="level-star" aria-hidden="true">⭐</span>
+      <div>
+        <p class="label">Level ${level.level} of ${LEVELS.length}</p>
+        <h2 class="level-name">${level.name}</h2>
+      </div>
+    </div>
+    <div class="ch-bar level-bar" role="progressbar" aria-label="Progress to the next level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(level.progress * 100)}">
+      <span style="width: ${Math.round(level.progress * 100)}%"></span>
+    </div>
+    <p class="ch-status">${level.next
+      ? `${xp} / ${level.next.xp} XP · ${level.next.xp - xp} XP to ${level.next.name}`
+      : `${xp} XP · You've reached the top level`}</p>`;
+
   document.querySelector("#badges-earned").textContent = `${earnedCount} / ${CHALLENGES.length}`;
   document.querySelector("#challenge-xp").textContent = `${badgeXP} XP`;
   document.querySelector("#all-xp").textContent = `${learnXP + badgeXP} XP`;

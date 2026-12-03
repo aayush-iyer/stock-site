@@ -1,5 +1,6 @@
 // ===== Home page: "Continue learning" card =====
-// Shows your next Learn level (carrying on in the world you last played), plus your XP, stars and levels passed.
+// Shows your next Learn level (carrying on in the world you last played), plus your investor level, XP, stars and levels passed.
+// Needs lessons.js and challenges.js loaded first.
 
 // The next level to play: the next open, unfinished level in the world you last passed a level in,
 // otherwise the first open, unfinished level in any world. Returns null when every level is passed.
@@ -31,6 +32,7 @@ function renderContinueLearning() {
   const passed = LESSONS.filter((lesson) => starsEarned(lesson.id) > 0).length;
   const percent = Math.round((passed / LESSONS.length) * 100);
   const next = nextLevel();
+  const level = levelFor(allXP());
 
   let body;
   if (next) {
@@ -54,7 +56,8 @@ function renderContinueLearning() {
       ${body}
     </div>
     <div class="cl-stats">
-      <p><span class="cl-number">${totalXP()}</span> XP</p>
+      <p class="cl-level"><span aria-hidden="true">⭐</span> ${level.name} · Level ${level.level}</p>
+      <p><span class="cl-number">${allXP()}</span> XP</p>
       <p><span class="cl-number">${totalStars}</span> / ${LESSONS.length * 3} ★</p>
       <p><span class="cl-number">${passed}</span> / ${LESSONS.length} levels passed</p>
       <div class="cl-bar" role="progressbar" aria-label="Levels passed" aria-valuemin="0" aria-valuemax="${LESSONS.length}" aria-valuenow="${passed}">
@@ -66,6 +69,7 @@ function renderContinueLearning() {
 
 // Redraw when progress changes (a quiz in another tab, or your account's progress arriving after login)
 window.addEventListener("progresschange", renderContinueLearning);
+window.addEventListener("challengechange", renderContinueLearning);   // a new badge adds XP
 window.addEventListener("storage", (event) => {
   if (event.key === PROGRESS_KEY) renderContinueLearning();
 });

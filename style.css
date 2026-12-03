@@ -2460,3 +2460,38 @@ a.level-link:hover {
 .badge-toast strong {
   color: var(--gold);
 }
+
+/* ===== Investor level (Challenges page + Home card) ===== */
+.level-card {
+  max-width: none;
+  margin: 0 0 24px;
+}
+
+.level-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0 0 16px;
+}
+
+.level-star {
+  font-size: 40px;
+  line-height: 1;
+}
+
+.level-name {
+  font-family: var(--font-heading);
+  font-size: 34px;
+  font-weight: 500;
+  color: var(--gold);
+  margin: 0;
+}
+
+.level-bar {
+  height: 8px;
+}
+
+.cl-level {
+  font-weight: 700;
+  color: var(--gold);
+}
