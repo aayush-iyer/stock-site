@@ -2289,3 +2289,79 @@ a.level-link:hover {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* ===== Home: "Continue learning" card ===== */
+.continue-learning {
+  max-width: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  gap: 24px;
+  margin: 0 0 40px;
+}
+
+.cl-world {
+  margin: 4px 0 2px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.cl-title {
+  font-family: var(--font-heading);
+  font-size: 28px;
+  font-weight: 500;
+  margin: 0 0 6px;
+}
+
+.cl-summary {
+  margin: 0 0 18px;
+  color: var(--text-muted);
+}
+
+.cl-btn {
+  display: inline-block;
+  text-decoration: none;
+}
+
+.cl-stats {
+  border-left: 1px solid var(--border);
+  padding-left: 24px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.cl-stats p {
+  margin: 0 0 8px;
+}
+
+.cl-number {
+  font-family: var(--font-number);
+  font-size: 22px;
+  color: var(--text);
+}
+
+.cl-bar {
+  height: 6px;
+  margin: 12px 0 0;
+  border-radius: 3px;
+  background: var(--surface-raised);
+  overflow: hidden;
+}
+
+.cl-bar span {
+  display: block;
+  height: 100%;
+  background: var(--gold);
+  border-radius: 3px;
+}
+
+@media (max-width: 760px) {
+  .continue-learning {
+    grid-template-columns: 1fr;
+  }
+
+  .cl-stats {
+    border-left: none;
+    border-top: 1px solid var(--border);
+    padding: 16px 0 0;
+  }
+}
