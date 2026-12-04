@@ -2553,3 +2553,121 @@ a.level-link:hover {
 .lb-you {
   margin: 0 0 8px;
 }
+
+/* ===== Welcome tour (tour.js) ===== */
+.tour-shade {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.tour-ring {
+  position: fixed;
+  z-index: 201;
+  border-radius: var(--radius-card);
+  box-shadow: 0 0 0 2px var(--gold), 0 0 0 9999px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+  transition: top 0.3s, left 0.3s, width 0.3s, height 0.3s;
+}
+
+.tour-card {
+  position: fixed;
+  z-index: 202;
+  width: min(380px, calc(100vw - 32px));
+  padding: 20px 22px;
+  background: var(--surface-raised);
+  border: 1px solid var(--gold);
+  border-radius: var(--radius-card);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  color: var(--text);
+}
+
+.tour-card.is-centred {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.tour-card:focus {
+  outline: none;
+}
+
+.tour-count {
+  margin: 0 0 4px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.tour-title {
+  font-family: var(--font-heading);
+  font-size: 26px;
+  font-weight: 500;
+  color: var(--gold);
+  margin: 0 0 8px;
+}
+
+.tour-body {
+  margin: 0 0 16px;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.tour-btns {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.tour-btns a {
+  text-decoration: none;
+}
+
+.tour-skip {
+  margin: 12px 0 0;
+  padding: 0;
+  background: none;
+  border: none;
+  font: inherit;
+  font-size: 13px;
+  color: var(--text-muted);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.tour-resume {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 150;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  background: var(--surface-raised);
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.tour-resume .tour-skip {
+  margin: 0 6px 0 0;
+  text-decoration: none;
+}
+
+/* Phones: the card sits at the bottom of the screen */
+@media (max-width: 639px) {
+  .tour-card:not(.is-centred) {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    width: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tour-ring {
+    transition: none;
+  }
+}
