@@ -1231,14 +1231,47 @@ body {
   cursor: default;
 }
 
-/* On phones, hide the Type column to save space */
+/* On phones: tighter tables, and hide the less important columns so the key ones fit */
 @media (max-width: 640px) {
   .dir-type-col {
     display: none;
   }
 
+  .dir-wrap {
+    padding: 4px 6px;
+  }
+
+  .dir-table th,
+  .dir-table td {
+    padding: 12px 6px;
+  }
+
+  .dir-table th {
+    font-size: 11px;
+    letter-spacing: 0.02em;
+  }
+
+  .dir-table td {
+    font-size: 14px;
+  }
+
   .dir-name {
-    max-width: 140px;
+    max-width: 110px;
+  }
+
+  /* Holdings: keep Ticker, Value, Profit / loss (hide Shares, Avg cost, Price) */
+  .dir-table:has(#holdings-body) :is(th, td):is(:nth-child(2), :nth-child(3), :nth-child(4)) {
+    display: none;
+  }
+
+  /* Trade history: keep Date, Trade, Total, Profit / loss (hide Shares, Price) */
+  .dir-table:has(#history-body) :is(th, td):is(:nth-child(3), :nth-child(4)) {
+    display: none;
+  }
+
+  .dir-table .pl-cell,
+  .dir-table .trade-date {
+    white-space: normal;
   }
 }
 
@@ -1381,10 +1414,31 @@ body {
   color: var(--text-muted);
 }
 
-/* On phones, the three summary cards stack */
+/* On phones: first card full width, the rest two side by side (numbers shrink to fit) */
 @media (max-width: 760px) {
   .summary-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .summary-grid > .summary-card:first-child:nth-last-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .summary-card {
+    padding: 16px 14px;
+  }
+
+  .summary-number {
+    font-size: clamp(16px, 4.6vw, 24px);
+  }
+
+  .summary-grid > .summary-card:first-child:nth-last-child(odd) .summary-number {
+    font-size: 24px;
+  }
+
+  .summary-sub {
+    font-size: 12px;
   }
 }
 
@@ -2764,4 +2818,40 @@ a.level-link:hover {
 
 .auth-privacy a:hover {
   text-decoration: underline;
+}
+
+
+/* ===== Phones: bigger tap targets, and filter rows that swipe sideways ===== */
+@media (max-width: 640px) {
+  .range-btn {
+    min-height: 36px;
+    padding: 8px 14px;
+    font-size: 14px;
+  }
+
+  /* A–Z (All US stocks) and sectors (Markets): one row you swipe, edge to edge */
+  .letter-bar,
+  .sector-filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-left: -24px;
+    margin-right: -24px;
+    padding: 0 24px 4px;
+    scroll-padding: 0 24px;
+  }
+
+  .letter-bar::-webkit-scrollbar,
+  .sector-filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .letter-bar .range-btn,
+  .sector-filters .range-btn {
+    flex: 0 0 auto;
+  }
+
+  .letter-bar .range-btn {
+    min-width: 40px;
+  }
 }
