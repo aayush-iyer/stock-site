@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reset password · The Trading Room</title>
+
+    <!-- Fonts: Cormorant Garamond (headings), Fraunces (numbers), Lato (text) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Fraunces:opsz,wght@9..144,400&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="theme.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-client.js" defer></script>
+  </head>
+  <body>
+
+    <!-- ===== Top navigation bar ===== -->
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="index.html" class="logo">The Trading Room</a>
+        <nav class="nav" aria-label="Main">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="markets.html" class="nav-link">Markets</a>
+          <a href="portfolio.html" class="nav-link">Portfolio</a>
+          <a href="learn.html" class="nav-link">Learn</a>          
+          <a href="challenges.html" class="nav-link">Challenges</a>
+          <button type="button" class="theme-toggle" aria-label="Switch theme">☀</button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ===== Choose a new password ===== -->
+    <main class="container auth-page">
+      <div class="card auth-card">
+        <p class="label">Account</p>
+        <h1 class="greeting">New password</h1>
+
+        <form id="reset-form" class="auth-form" novalidate hidden>
+          <div class="auth-field">
+            <label for="new-password">New password</label>
+            <input id="new-password" class="trade-input" type="password" minlength="8" autocomplete="new-password" required>
+            <p class="auth-hint">At least 8 characters.</p>
+          </div>
+          <div class="auth-field">
+            <label for="new-password-2">Type it again</label>
+            <input id="new-password-2" class="trade-input" type="password" minlength="8" autocomplete="new-password" required>
+          </div>
+          <button type="submit" id="reset-submit" class="btn-gold trade-btn">Save new password</button>
+        </form>
+
+        <p id="reset-message" class="auth-message" role="status">Checking your reset link…</p>
+      </div>
+    </main>
+
+    <script>
+      // ===== Password reset =====
+      // The emailed link logs you in for a short time so you can choose a new password here.
+      document.addEventListener("DOMContentLoaded", () => {
+        const form = document.querySelector("#reset-form");
+        const message = document.querySelector("#reset-message");
+        const submit = document.querySelector("#reset-submit");
+
+        function show(text, type) {
+          message.textContent = text;
+          message.className = `auth-message ${type || ""}`;
+        }
+
+        // An expired or already-used link comes back with an error in the address
+        const params = new URLSearchParams(window.location.hash.slice(1));
+        if (params.get("error")) {
+          show("This reset link has expired or was already used. Go to Log in and click \"Forgot your password?\" again.", "error");
+          return;
+        }
+
+        // Show the form once Supabase has read the link
+        sb.auth.onAuthStateChange((event, session) => {
+          if (event === "PASSWORD_RECOVERY" || session) {
+            form.hidden = false;
+            show("");
+          }
+        });
+
+        // If nothing arrives after a few seconds, the link probably wasn't valid
+        setTimeout(() => {
+          if (form.hidden) show("This page only works from the link in your password reset email.", "error");
+        }, 5000);
+
+        form.addEventListener("submit", async (event) => {
+          event.preventDefault();
+          const p1 = document.querySelector("#new-password").value;
+          const p2 = document.querySelector("#new-password-2").value;
+          if (p1.length < 8) return show("Please choose a password with at least 8 characters.", "error");
+          if (p1 !== p2) return show("The two passwords don't match.", "error");
+
+          submit.disabled = true;
+          const { error } = await sb.auth.updateUser({ password: p1 });
+          submit.disabled = false;
+          if (error) return show(error.message || "Couldn't save your new password. Please try again.", "error");
+
+          form.hidden = true;
+          show("Your password has been changed. Taking you to the home page…", "ok");
+          setTimeout(() => { window.location.href = "index.html"; }, 2000);
+        });
+      });
+    </script>
+  </body>
+</html>
