@@ -2495,3 +2495,25 @@ a.level-link:hover {
   font-weight: 700;
   color: var(--gold);
 }
+
+/* ===== Account page: level and badges ===== */
+.account-level {
+  margin: 4px 0 2px;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.badge-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  margin: 12px 0 14px;
+}
+
+.badge-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
