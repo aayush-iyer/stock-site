@@ -2671,3 +2671,97 @@ a.level-link:hover {
     transition: none;
   }
 }
+
+
+/* ===== Privacy & terms page (legal.html) ===== */
+.legal-page {
+  max-width: 800px;
+}
+
+.legal-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 0 0 24px;
+}
+
+.legal-jump .card-link {
+  margin-top: 0;
+}
+
+.legal-card {
+  max-width: none;
+  margin: 0 0 24px;
+  padding: 28px 32px;
+  scroll-margin-top: 24px;
+  line-height: 1.6;
+}
+
+.legal-card h2 {
+  font-family: var(--font-heading);
+  font-size: 30px;
+  font-weight: 500;
+  margin: 0 0 12px;
+}
+
+.legal-card h3 {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--gold);
+  margin: 22px 0 6px;
+}
+
+.legal-card p {
+  margin: 0 0 10px;
+}
+
+.legal-card ul {
+  margin: 0 0 10px;
+  padding-left: 20px;
+}
+
+.legal-card li {
+  margin: 0 0 8px;
+}
+
+.legal-card .card-link {
+  display: inline;
+  margin-top: 0;
+}
+
+/* ===== Footer on every page (added by theme.js) ===== */
+.site-footer {
+  border-top: 1px solid var(--border);
+}
+
+.site-footer p {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px 24px 32px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.site-footer a {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.site-footer a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  .legal-card {
+    padding: 22px 20px;
+  }
+}
+
+.auth-privacy a {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.auth-privacy a:hover {
+  text-decoration: underline;
+}

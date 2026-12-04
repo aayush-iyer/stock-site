@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy &amp; terms · The Trading Room</title>
+
+    <!-- Fonts: Cormorant Garamond (headings), Fraunces (numbers), Lato (text) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Fraunces:opsz,wght@9..144,400&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="theme.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-client.js" defer></script>
+    <script src="auth.js" defer></script>
+  </head>
+  <body>
+
+    <!-- ===== Top navigation bar ===== -->
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="index.html" class="logo">The Trading Room</a>
+        <nav class="nav" aria-label="Main">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="markets.html" class="nav-link">Markets</a>
+          <a href="portfolio.html" class="nav-link">Portfolio</a>
+          <a href="learn.html" class="nav-link">Learn</a>
+          <a href="challenges.html" class="nav-link">Challenges</a>
+          <button type="button" class="theme-toggle" aria-label="Switch theme">☀</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container legal-page">
+      <div class="markets-head">
+        <p class="label">The small print, in plain English</p>
+        <h1 class="greeting">Privacy &amp; terms</h1>
+        <p class="markets-intro">What The Trading Room is (and isn't), the rules for using it, and exactly what happens to your information. Last updated 4 December 2026.</p>
+      </div>
+
+      <!-- Jump links -->
+      <nav class="legal-jump" aria-label="On this page">
+        <a href="#disclaimer" class="card-link">Disclaimer</a>
+        <a href="#terms" class="card-link">Terms of use</a>
+        <a href="#privacy" class="card-link">Privacy notice</a>
+      </nav>
+
+      <!-- ===== 1. Disclaimer ===== -->
+      <section id="disclaimer" class="card legal-card">
+        <h2>1. Disclaimer</h2>
+        <ul>
+          <li><strong>Practice money only.</strong> Every dollar, trade and holding here is pretend. You can't deposit, withdraw or win real money, and nothing you do here buys or sells real shares.</li>
+          <li><strong>Not a broker.</strong> The Trading Room isn't connected to any bank or broker and never will be.</li>
+          <li><strong>Not financial advice.</strong> Lessons, calculators, challenges and stock pages explain how things work in general. They don't know your situation and aren't a recommendation to buy, sell or hold anything. We aren't a financial adviser licensed by the Monetary Authority of Singapore (MAS). For real decisions, speak to a licensed adviser.</li>
+          <li><strong>Prices can be delayed or wrong.</strong> Market data comes from outside providers and may be late, incomplete or occasionally incorrect. Don't use it to make real trades.</li>
+          <li><strong>Rules change.</strong> Lessons about CPF, taxes, loans and schemes were checked against official sources when written, but government rules change. Always confirm on the official site (for example cpf.gov.sg, mas.gov.sg or moneysense.gov.sg) before acting.</li>
+          <li><strong>The past doesn't promise the future.</strong> Past returns, practice results and calculator examples don't predict what real investments will do. Real investing can lose money.</li>
+        </ul>
+      </section>
+
+      <!-- ===== 2. Terms of use ===== -->
+      <section id="terms" class="card legal-card">
+        <h2>2. Terms of use</h2>
+        <p>By using The Trading Room you agree to these simple rules.</p>
+        <h3>Who can have an account</h3>
+        <p>You need to be <strong>13 or older</strong> to create an account. Anyone can read the lessons and use the calculators without one.</p>
+        <h3>Your account</h3>
+        <ul>
+          <li>Keep your password to yourself, and use one you don't use anywhere else.</li>
+          <li>One account per person, please.</li>
+        </ul>
+        <h3>Be fair and be kind</h3>
+        <ul>
+          <li>Pick a display name that's friendly. No rude or hateful names, and no other people's real names. We may reset any name that breaks this.</li>
+          <li>Don't try to break, overload or copy the site, get into other people's accounts, or fake leaderboard scores. The leaderboard is a friendly practice board, and we may remove scores that look tampered with.</li>
+        </ul>
+        <h3>The site itself</h3>
+        <ul>
+          <li>The Trading Room is free and provided as it is. It's a student project, so features can change and the site may sometimes be slow or offline.</li>
+          <li>Practice data could be lost in rare cases. You can download your trades any time with "Export CSV" on the Portfolio page.</li>
+          <li>We aren't responsible for any decision you make with real money based on anything here (see the Disclaimer above).</li>
+        </ul>
+        <h3>Changes</h3>
+        <p>If these terms change, we'll update the date at the top of this page. Singapore law applies.</p>
+      </section>
+
+      <!-- ===== 3. Privacy notice ===== -->
+      <section id="privacy" class="card legal-card">
+        <h2>3. Privacy notice</h2>
+        <p>We collect as little as possible, use it only to run the site, and never sell it. We follow the principles of Singapore's Personal Data Protection Act (PDPA).</p>
+
+        <h3>What we collect</h3>
+        <ul>
+          <li><strong>Your account:</strong> your email address and the first name or display name you choose.</li>
+          <li><strong>Your practice data:</strong> practice portfolio and trades, pinned stocks, currency choice, Learn progress, badges, and whether you've finished the welcome tour.</li>
+          <li><strong>Leaderboard (only if you turn it on):</strong> your display name and this month's steadiness score, return and daily swing.</li>
+        </ul>
+        <p>We <strong>don't</strong> collect real money or bank details, NRIC numbers, phone numbers or your location. There are no ads and no tracking or analytics tools.</p>
+
+        <h3>Why we use it</h3>
+        <ul>
+          <li>To log you in and keep your practice portfolio and progress the same on every device.</li>
+          <li>To show your badges, level and progress.</li>
+          <li>To show you on the leaderboard, only if you choose to join.</li>
+          <li>To reply if you email us.</li>
+        </ul>
+
+        <h3>What's saved on your device</h3>
+        <p>Your browser keeps some things in its own storage (called localStorage): your light/dark choice, your practice data while you're logged out, and your login session. Clearing your browser data removes them. We don't use advertising or tracking cookies.</p>
+
+        <h3>Services that help run the site</h3>
+        <ul>
+          <li><strong>Supabase</strong> stores accounts and practice data, on servers in Singapore.</li>
+          <li><strong>GitHub Pages</strong> hosts the website files.</li>
+          <li><strong>Cloudflare</strong> runs our small server that fetches prices. It only receives the stock symbol you're looking at.</li>
+          <li><strong>Finnhub</strong> and <strong>Twelve Data</strong> provide prices and company data through that server, so they never see your details.</li>
+          <li><strong>Frankfurter</strong> provides exchange rates for the currency view.</li>
+          <li><strong>Google Fonts</strong> and <strong>jsDelivr</strong> deliver the fonts and a code library.</li>
+        </ul>
+        <p>Like any website, these services can see basic technical details such as your IP address and browser type when your browser connects to them.</p>
+
+        <h3>What other people can see</h3>
+        <p>Nothing, unless you join the leaderboard. Then other visitors see only your display name, score, return and swing, never your email. You can leave the leaderboard any time on your Account page. Tip: use a nickname rather than your full name.</p>
+
+        <h3>Your choices</h3>
+        <ul>
+          <li>Change your display name or leave the leaderboard on your <a href="account.html" class="card-link">Account page</a>.</li>
+          <li>Download your trades with "Export CSV" on the Portfolio page.</li>
+          <li><strong>Delete your account</strong> on the Account page. This permanently deletes your login and all your practice data, progress and badges.</li>
+          <li>Email us to ask what we hold about you or to correct it.</li>
+        </ul>
+
+        <h3>Keeping it safe</h3>
+        <p>Passwords are handled by Supabase's login system, so we never see them. Database rules let each person read and change only their own data. No website is 100% secure, so please use a password you don't use elsewhere.</p>
+
+        <h3>Under 13?</h3>
+        <p>Please don't create an account. If we find out an account belongs to someone under 13, we'll delete it.</p>
+
+        <h3>Contact</h3>
+        <p>Questions or requests: <a href="mailto:CONTACT_EMAIL" class="card-link">CONTACT_EMAIL</a></p>
+      </section>
+    </main>
+
+  </body>
+</html>

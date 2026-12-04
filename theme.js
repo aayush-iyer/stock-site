@@ -36,7 +36,7 @@ function updateThemeButton() {
   button.title = label;
 }
 
-// 4. Once the page has loaded, connect the button
+// 4. Once the page has loaded, connect the button and add the footer
 document.addEventListener("DOMContentLoaded", () => {
   updateThemeButton();
   const button = document.querySelector(".theme-toggle");
@@ -46,4 +46,14 @@ document.addEventListener("DOMContentLoaded", () => {
       setTheme(isLight ? "dark" : "light");
     });
   }
+  addSiteFooter();
 });
+
+// 5. The same small footer on every page: practice-only reminder + link to Privacy & terms
+function addSiteFooter() {
+  if (document.querySelector(".site-footer")) return;
+  const footer = document.createElement("footer");
+  footer.className = "site-footer";
+  footer.innerHTML = `<p>Practice money only · Not financial advice · <a href="legal.html">Privacy &amp; terms</a></p>`;
+  document.body.appendChild(footer);
+}
