@@ -13,6 +13,20 @@
   document.documentElement.dataset.theme = saved || (prefersLight ? "light" : "dark");
 })();
 
+// 1b. The site icon in the browser tab (and on a phone's home screen), added to every page
+(function () {
+  const icons = [
+    { rel: "icon", href: "favicon.svg", type: "image/svg+xml" },
+    { rel: "icon", href: "favicon.ico", sizes: "48x48" },
+    { rel: "apple-touch-icon", href: "apple-touch-icon.png" },
+  ];
+  icons.forEach((icon) => {
+    const link = document.createElement("link");
+    Object.assign(link, icon);
+    document.head.appendChild(link);
+  });
+})();
+
 // 2. Switch theme, remember it, and tell the charts to recolour
 function setTheme(theme) {
   document.documentElement.dataset.theme = theme;
