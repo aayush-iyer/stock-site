@@ -39,11 +39,14 @@ async function showQuote(symbol) {
 
     // Company info, key stats and related companies, all at the same time
     // (if any of them fails, use empty data instead of breaking the page)
-    const [profile, metrics, peers] = await Promise.all([
+    let [profile, metrics, peers] = await Promise.all([
       getJSON(`${API}/finnhub/stock/profile2?symbol=${symbol}`).catch(() => ({})),
       getJSON(`${API}/finnhub/stock/metric?symbol=${symbol}&metric=all`).catch(() => ({})),
       getJSON(`${API}/finnhub/stock/peers?symbol=${symbol}`).catch(() => []),
     ]);
+
+    // Funds (ETFs) have no company profile, so find their name another way
+    if (!profile.name) profile = { ...profile, ...(await fundInfo(symbol)) };
 
     renderQuote(symbol, data, profile, metrics.metric || {}, peers);
   } catch (error) {
@@ -54,6 +57,7 @@ async function showQuote(symbol) {
 
 // ===== Put the quote on the page =====
 function renderQuote(symbol, q, profile, m, peers) {
+  lastQuote = q;
   const direction = q.d >= 0 ? "up" : "down";
   const sign = q.d >= 0 ? "+" : "";
 
@@ -66,7 +70,7 @@ function renderQuote(symbol, q, profile, m, peers) {
           ${profile.logo ? `<img class="company-logo" src="${profile.logo}" alt="" width="40" height="40">` : ""}
           <div>
             <h1 class="quote-symbol">${profile.name || symbol}</h1>            
-            <p class="company-meta">${symbol}${profile.exchange ? " · " + shortExchange(profile.exchange) : ""}${profile.finnhubIndustry ? " · " + profile.finnhubIndustry : ""}</p>
+            <p class="company-meta">${symbol}${profile.isFund ? " · ETF" : ""}${profile.exchange ? " · " + shortExchange(profile.exchange) : ""}${profile.finnhubIndustry ? " · " + profile.finnhubIndustry : ""}</p>
           </div>
           ${pinButtonHTML(symbol)}
         </div>
@@ -155,7 +159,55 @@ function formatMoney(number) {
   }).format(number);
 }
 
+// ===== Fund (ETF) names =====
+// Finnhub has no company profile for ETFs, so popular ones get a tidy name here,
+// and any other fund uses Finnhub's search result, tidied up.
+const FUND_NAMES = {
+  SPY: "SPDR S&P 500 ETF Trust",
+  VOO: "Vanguard S&P 500 ETF",
+  IVV: "iShares Core S&P 500 ETF",
+  QQQ: "Invesco QQQ Trust (Nasdaq-100)",
+  VTI: "Vanguard Total Stock Market ETF",
+  VT: "Vanguard Total World Stock ETF",
+  VXUS: "Vanguard Total International Stock ETF",
+  VEA: "Vanguard FTSE Developed Markets ETF",
+  VWO: "Vanguard FTSE Emerging Markets ETF",
+  BND: "Vanguard Total Bond Market ETF",
+  SCHD: "Schwab U.S. Dividend Equity ETF",
+  DIA: "SPDR Dow Jones Industrial Average ETF Trust",
+  IWM: "iShares Russell 2000 ETF",
+  GLD: "SPDR Gold Shares",
+};
+
+async function fundInfo(symbol) {
+  if (FUND_NAMES[symbol]) return { name: FUND_NAMES[symbol], isFund: true };
+  try {
+    const data = await getJSON(`${API}/finnhub/search?q=${encodeURIComponent(symbol)}&exchange=US`);
+    const match = (data.result || []).find((r) => r.symbol === symbol);
+    if (!match || !match.description) return {};
+    return { name: tidyFundName(match.description), isFund: match.type === "ETP" };
+  } catch {
+    return {};   // no name found: the page just shows the ticker
+  }
+}
+
+// "ISHARES CORE S&P 500 ETF-US" → "iShares Core S&P 500 ETF"
+function tidyFundName(text) {
+  const KEEP = ["ETF", "ETN", "SPDR", "QQQ", "US", "MSCI", "FTSE", "ESG", "REIT", "ARK"];
+  return text
+    .replace(/-US$/, "")
+    .trim()
+    .split(/\s+/)
+    .map((word) => {
+      if (word === "ISHARES") return "iShares";
+      if (KEEP.includes(word) || /[&\d]/.test(word)) return word;
+      return word.charAt(0) + word.slice(1).toLowerCase();
+    })
+    .join(" ");
+}
+
 // ===== Price chart =====
+let lastQuote = null;     // the latest quote (the 1D chart uses its "previous close")
 let priceChart = null;    // the chart currently on screen
 let dailyHistory = [];    // up to 5 years of daily prices, oldest → newest
 let currentSymbol = "";   // the stock the chart is showing
@@ -268,7 +320,14 @@ async function getIntraday(symbol, range) {
     return saved.data;
   }
 
-  const history = await fetchSeries(symbol, interval, points);
+  let history = await fetchSeries(symbol, interval, points);
+
+  // 1D shows only the latest session (during US trading hours the last 78 bars can include yesterday)
+  if (range === "1D" && history.length) {
+    const lastDay = history[history.length - 1].date.slice(0, 10);
+    history = history.filter((p) => p.date.startsWith(lastDay));
+  }
+
   localStorage.setItem(cacheKey, JSON.stringify({ time: Date.now(), data: history }));
   return history;
 }
@@ -281,11 +340,18 @@ function drawChart(points, range) {
   // Change over the selected range, e.g. "+4.21% over 1M"
   const first = prices[0];
   const last = prices[prices.length - 1];
-  const rising = last >= first;
-  const changePct = ((last - first) / first) * 100;
+  let rising = last >= first;
+  let changePct = ((last - first) / first) * 100;
+
+  // 1D compares with yesterday's close, exactly like the "today" figure under the price
+  if (range === "1D" && lastQuote && lastQuote.pc) {
+    rising = lastQuote.d >= 0;
+    changePct = lastQuote.dp;
+  }
+
   const rangeChange = document.querySelector("#range-change");
   if (rangeChange) {
-    const period = range === "1D" ? "last session" : `over ${range}`;
+    const period = range === "1D" ? "vs previous close" : `over ${range}`;
     rangeChange.textContent = `${rising ? "+" : ""}${changePct.toFixed(2)}% ${period}`;
     rangeChange.className = `range-change ${rising ? "up" : "down"}`;
   }
@@ -526,7 +592,7 @@ function peerChips(symbol, peers) {
 
 // ===== About the company =====
 function aboutSection(p) {
-  if (!p || !p.name) return "";
+  if (!p || !p.name || p.isFund) return "";   // funds have no company details to show
 
   const site = p.weburl
     ? `<a href="${p.weburl}" target="_blank" rel="noopener noreferrer">${p.weburl.replace(/^https?:\/\//, "").replace(/\/$/, "")}</a>`
@@ -750,6 +816,7 @@ async function refreshQuote() {
 
 // Put new numbers on the page without redrawing everything
 function updateQuoteNumbers(q) {
+  lastQuote = q;
   const priceEl = document.querySelector(".quote-price");
   const changeEl = document.querySelector(".quote-change");
   if (!priceEl || !changeEl) return;
