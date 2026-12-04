@@ -2,8 +2,6 @@
 const API = "https://trading-room-api.aayush-iyer.workers.dev";
 
 // ===== Search bar (on the stock page) =====
-
-// ===== Search bar (on the stock page) =====
 const searchForm = document.querySelector(".search");
 const searchInput = document.querySelector("#search-input");
 const quoteResult = document.querySelector("#quote-result");
@@ -24,7 +22,7 @@ searchForm.addEventListener("submit", (event) => {
 
 // ===== Fetch and show a live quote =====
 async function showQuote(symbol) {
-  
+
   showMessage(`Loading ${symbol}…`);
 
   try {
@@ -69,7 +67,7 @@ function renderQuote(symbol, q, profile, m, peers) {
         <div class="company">
           ${profile.logo ? `<img class="company-logo" src="${profile.logo}" alt="" width="40" height="40">` : ""}
           <div>
-            <h1 class="quote-symbol">${profile.name || symbol}</h1>            
+            <h1 class="quote-symbol">${profile.name || symbol}</h1>
             <p class="company-meta">${symbol}${profile.isFund ? " · ETF" : ""}${profile.exchange ? " · " + shortExchange(profile.exchange) : ""}${profile.finnhubIndustry ? " · " + profile.finnhubIndustry : ""}</p>
           </div>
           ${pinButtonHTML(symbol)}
@@ -249,7 +247,7 @@ async function selectRange(range) {
   currentRange = range;
 
   // Highlight the selected button straight away
-    document.querySelectorAll(".range-btn[data-range]").forEach((btn) => {
+  document.querySelectorAll(".range-btn[data-range]").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.range === range);
   });
 
@@ -545,7 +543,7 @@ const GLOSSARY_IDS = {
   low52: "52-week-range",
   dividend: "dividend-yield",
   beta: "beta",
-};       
+};
 
 // Show or hide an explanation when an ⓘ button is clicked
 quoteResult.addEventListener("click", (event) => {
@@ -617,7 +615,7 @@ async function loadNews(symbol) {
   const day = (d) => d.toISOString().slice(0, 10);   // "2026-11-24"
 
   try {
-       const url = `${API}/finnhub/company-news?symbol=${symbol}&from=${day(fromDate7)}&to=${day(toDate7)}`;
+    const url = `${API}/finnhub/company-news?symbol=${symbol}&from=${day(fromDate7)}&to=${day(toDate7)}`;
     const items = await getJSON(url);
     const top = (Array.isArray(items) ? items : [])
       .filter((n) => n.headline && n.url)
@@ -799,7 +797,7 @@ async function refreshQuote() {
   try {
     const q = await getJSON(`${API}/finnhub/quote?symbol=${currentSymbol}`);
     if (q && q.c) updateQuoteNumbers(q);
-    
+
     // If the 1D chart is showing, add new 5-minute points as they arrive
     if (currentRange === "1D" && priceChart) {
       const points = await getIntraday(currentSymbol, "1D");

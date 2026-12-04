@@ -151,7 +151,7 @@ async function loadDashboardNews(pins) {
   // Ask for each stock's news at the same time; tag each article with its ticker
   const lists = await Promise.all(
     pins.map((symbol) =>
-    getJSON(`${API}/finnhub/company-news?symbol=${symbol}&from=${day(fromDate)}&to=${day(toDate)}`)
+      getJSON(`${API}/finnhub/company-news?symbol=${symbol}&from=${day(fromDate)}&to=${day(toDate)}`)
         .then((items) => (Array.isArray(items) ? items : []).map((n) => ({ ...n, symbol })))
         .catch(() => [])
     )
@@ -297,7 +297,7 @@ setInterval(refreshPinCards, 60 * 1000);
 // Coming back to the tab: catch up straight away
 document.addEventListener("visibilitychange", () => {
   if (!document.hidden) refreshPinCards();
-}); 
+});
 
 // ===== Practice portfolio card (top right) =====
 // Shows your real practice account: total value (cash + holdings at live prices) and today's change
@@ -323,9 +323,9 @@ async function updatePortfolioCard() {
   }));
 
   const total = roundMoney(account.cash + holdingsValue);
-    const [whole, cents] = displayMoney(total).split(".");
+  const [whole, cents] = displayMoney(total).split(".");
   document.querySelector("#pf-total").innerHTML = cents ? `${whole}<span class="cents">.${cents}</span>` : whole;
-  
+
   const chip = document.querySelector("#pf-change");
   const before = total - todayChange;
   const pct = before > 0 ? (todayChange / before) * 100 : 0;

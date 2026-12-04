@@ -1,5 +1,5 @@
 // ===== Learn page: the level map =====
-// Draws the three worlds as paths of levels: done (stars), current (glowing), locked, or coming soon.
+// Draws the seven worlds as paths of levels: done (stars), current (glowing), locked, or coming soon.
 
 const levelMap = document.querySelector("#level-map");
 

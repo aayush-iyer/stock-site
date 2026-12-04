@@ -40,12 +40,12 @@ function renderContinueLearning() {
     const starting = passed === 0;
     body = `
       <p class="cl-world">${world.icon} ${world.name} · Level ${levelNumber(next)}</p>
-      <h3 class="cl-title">${next.title}</h3>
+      <h2 class="cl-title">${next.title}</h2>
       <p class="cl-summary">${next.summary}</p>
       <a class="btn-gold cl-btn" href="lesson.html?id=${next.id}">${starting ? "Start your first level" : "Continue"} · ${next.minutes} min →</a>`;
   } else {
     body = `
-      <h3 class="cl-title">You've passed every level 🎉</h3>
+      <h2 class="cl-title">You've passed every level 🎉</h2>
       <p class="cl-summary">Replay levels to earn all three stars, or try the numbers yourself in the calculators.</p>
       <a class="btn-gold cl-btn" href="learn.html">See all levels →</a>`;
   }

@@ -896,7 +896,7 @@ a {
   --gold: #8A6116;          /* darker gold for text, readable on cream */
   --gold-fill: #E9C46A;     /* bright gold for buttons and highlights */
   --on-gold: #2A1426;
-    --gain: #18774A;          /* darker green: passes contrast on cream and white */
+  --gain: #18774A;          /* darker green: passes contrast on cream and white */
   --loss: #B23A33;          /* darker red: passes contrast on all light surfaces */
   color-scheme: light;
 }
@@ -1697,6 +1697,15 @@ body {
   line-height: 1.5;
   color: var(--text-muted);
   text-align: center;
+}
+
+.auth-privacy a {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.auth-privacy a:hover {
+  text-decoration: underline;
 }
 
 /* ===== Account in the nav bar (Log in / your name + Log out) ===== */
@@ -2726,7 +2735,6 @@ a.level-link:hover {
   }
 }
 
-
 /* ===== Privacy & terms page (legal.html) ===== */
 .legal-page {
   max-width: 800px;
@@ -2811,16 +2819,6 @@ a.level-link:hover {
   }
 }
 
-.auth-privacy a {
-  color: var(--gold);
-  font-weight: 700;
-}
-
-.auth-privacy a:hover {
-  text-decoration: underline;
-}
-
-
 /* ===== Phones: bigger tap targets, and filter rows that swipe sideways ===== */
 @media (max-width: 640px) {
   .range-btn {
@@ -2855,7 +2853,6 @@ a.level-link:hover {
     min-width: 40px;
   }
 }
-
 
 /* ===== Phone tab bar (added by theme.js) ===== */
 .tab-bar {
@@ -2929,7 +2926,6 @@ a.level-link:hover {
   }
 }
 
-
 /* ===== Phones: stock cards two per row (Markets + Home pinned) ===== */
 @media (max-width: 640px) {
   .pinned-grid {
@@ -2964,7 +2960,6 @@ a.level-link:hover {
     margin-bottom: 0;
   }
 }
-
 
 /* ===== Accessibility ===== */
 
@@ -3004,7 +2999,6 @@ a.level-link:hover {
     scroll-behavior: auto !important;
   }
 }
-
 
 /* The skip link focuses the page content itself: no outline round the whole page */
 main:focus {

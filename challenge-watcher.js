@@ -37,8 +37,8 @@ function watchChallenges(celebrateLevel = true) {
   const level = levelFor(allXP());
   const lastLevel = Number(localStorage.getItem(LEVEL_KEY)) || 0;
   if (celebrateLevel && lastLevel && level.level > lastLevel) {
-  const article = /^[AEIOU]/.test(level.name) ? "an" : "a";
-   toastQueue.push(`<span aria-hidden="true">⭐</span> Level up! You're now ${article} <strong>${level.name}</strong>`);
+    const article = /^[AEIOU]/.test(level.name) ? "an" : "a";
+    toastQueue.push(`<span aria-hidden="true">⭐</span> Level up! You're now ${article} <strong>${level.name}</strong>`);
   }
   if (level.level !== lastLevel) localStorage.setItem(LEVEL_KEY, String(level.level));
 
