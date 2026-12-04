@@ -36,7 +36,7 @@ function updateThemeButton() {
   button.title = label;
 }
 
-// 4. Once the page has loaded, connect the button and add the footer + phone tab bar
+// 4. Once the page has loaded, connect the button and add the skip link, footer + phone tab bar
 document.addEventListener("DOMContentLoaded", () => {
   updateThemeButton();
   const button = document.querySelector(".theme-toggle");
@@ -46,6 +46,7 @@ document.addEventListener("DOMContentLoaded", () => {
       setTheme(isLight ? "dark" : "light");
     });
   }
+  addSkipLink();
   addSiteFooter();
   addTabBar();
 });
@@ -93,3 +94,24 @@ function addTabBar() {
   document.body.appendChild(bar);
   document.body.classList.add("has-tab-bar");
 }
+
+// 7. "Skip to content": the first thing a keyboard user reaches, jumps straight past the menu
+function addSkipLink() {
+  const main = document.querySelector("main");
+  if (!main || document.querySelector(".skip-link")) return;
+  if (!main.id) main.id = "main-content";
+  main.setAttribute("tabindex", "-1");   // lets the jump move keyboard focus into the page
+  const link = document.createElement("a");
+  link.className = "skip-link";
+  link.href = `#${main.id}`;
+  link.textContent = "Skip to content";
+  document.body.prepend(link);
+}
+
+// 8. Reduced motion: if the device asks for less motion, charts appear without animating.
+//    Runs as soon as the page is read, before the page scripts draw their charts.
+document.addEventListener("readystatechange", () => {
+  if (document.readyState !== "interactive") return;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce && window.Chart) window.Chart.defaults.animation = false;
+});

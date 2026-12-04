@@ -896,8 +896,8 @@ a {
   --gold: #8A6116;          /* darker gold for text, readable on cream */
   --gold-fill: #E9C46A;     /* bright gold for buttons and highlights */
   --on-gold: #2A1426;
-  --gain: #1F8A55;
-  --loss: #C2413A;
+    --gain: #18774A;          /* darker green: passes contrast on cream and white */
+  --loss: #B23A33;          /* darker red: passes contrast on all light surfaces */
   color-scheme: light;
 }
 
@@ -2927,4 +2927,86 @@ a.level-link:hover {
   .tour-resume {
     bottom: calc(80px + env(safe-area-inset-bottom));
   }
+}
+
+
+/* ===== Phones: stock cards two per row (Markets + Home pinned) ===== */
+@media (max-width: 640px) {
+  .pinned-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .pin-card {
+    padding: 14px;
+  }
+
+  /* Let long company names shorten with "…" so the Stock/ETF tag still fits */
+  .pin-card-top > div {
+    min-width: 0;
+  }
+
+  .pin-card-top .type-tag {
+    flex: 0 0 auto;
+  }
+
+  .pin-name {
+    max-width: none;
+  }
+
+  .pin-price {
+    margin-top: 8px;
+    font-size: clamp(18px, 5.6vw, 28px);
+  }
+
+  .pin-change {
+    font-size: 13px;
+    margin-bottom: 0;
+  }
+}
+
+
+/* ===== Accessibility ===== */
+
+/* "Skip to content" link (added by theme.js): hidden until a keyboard user tabs to it */
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  z-index: 300;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--gold-fill);
+  color: var(--on-gold);
+  font-weight: 700;
+  transition: top 0.2s;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* Input boxes show the same gold outline as everything else when you tab to them */
+.trade-input:focus-visible,
+.currency-select:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* People who've asked their device for less motion: switch animations off everywhere */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* The skip link focuses the page content itself: no outline round the whole page */
+main:focus {
+  outline: none;
 }

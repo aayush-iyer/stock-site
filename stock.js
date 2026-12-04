@@ -65,7 +65,7 @@ function renderQuote(symbol, q, profile, m, peers) {
         <div class="company">
           ${profile.logo ? `<img class="company-logo" src="${profile.logo}" alt="" width="40" height="40">` : ""}
           <div>
-            <p class="quote-symbol">${profile.name || symbol}</p>
+            <h1 class="quote-symbol">${profile.name || symbol}</h1>            
             <p class="company-meta">${symbol}${profile.exchange ? " · " + shortExchange(profile.exchange) : ""}${profile.finnhubIndustry ? " · " + profile.finnhubIndustry : ""}</p>
           </div>
           ${pinButtonHTML(symbol)}
