@@ -389,6 +389,7 @@ async function drawValueChart(account, currentTotal) {
   const missing = results.some((r) => r.status === "rejected");
 
   const points = buildValuePoints(account, series, currentTotal);
+  if (typeof computeSteadiness === "function") saveLeaderboardScore(computeSteadiness(points, account));   // monthly leaderboard
   note.textContent = missing
     ? "Some price history couldn't load right now, so parts of this chart use your trade prices instead."
     : (points.length <= 3 ? "Just getting started: a new point is added after each US trading day." : "");

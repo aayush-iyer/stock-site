@@ -2517,3 +2517,39 @@ a.level-link:hover {
   align-items: center;
   gap: 6px;
 }
+
+/* ===== Account page: leaderboard switch ===== */
+.toggle-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.toggle-row input {
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+  accent-color: var(--gold);
+  flex-shrink: 0;
+}
+
+/* ===== Challenges page: leaderboard ===== */
+.lb-card {
+  max-width: none;
+  margin: 0 0 32px;
+}
+
+.lb-wrap {
+  overflow-x: auto;
+  margin: 8px 0 16px;
+}
+
+.lb-score {
+  font-family: var(--font-number);
+  color: var(--gold);
+}
+
+.lb-you {
+  margin: 0 0 8px;
+}
