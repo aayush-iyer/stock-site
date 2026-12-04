@@ -36,7 +36,7 @@ function updateThemeButton() {
   button.title = label;
 }
 
-// 4. Once the page has loaded, connect the button and add the footer
+// 4. Once the page has loaded, connect the button and add the footer + phone tab bar
 document.addEventListener("DOMContentLoaded", () => {
   updateThemeButton();
   const button = document.querySelector(".theme-toggle");
@@ -47,6 +47,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
   addSiteFooter();
+  addTabBar();
 });
 
 // 5. The same small footer on every page: practice-only reminder + link to Privacy & terms
@@ -56,4 +57,39 @@ function addSiteFooter() {
   footer.className = "site-footer";
   footer.innerHTML = `<p>Practice money only · Not financial advice · <a href="legal.html">Privacy &amp; terms</a></p>`;
   document.body.appendChild(footer);
+}
+
+// 6. Phones: a tab bar fixed to the bottom of the screen, built from the menu links at the top.
+//    CSS shows it only on small screens (and hides the top links there).
+const TAB_ICONS = {
+  "index.html": '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
+  "markets.html": '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+  "portfolio.html": '<path d="M12 3v9h9"/><path d="M20.5 15A9 9 0 1 1 9 3.5"/>',
+  "learn.html": '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M8 7h7"/>',
+  "challenges.html": '<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M16 6h3a3 3 0 0 1-3 4"/><path d="M8 6H5a3 3 0 0 0 3 4"/><path d="M12 13v4"/><path d="M8 21h8"/><path d="M10 17h4v4h-4z"/>'
+};
+
+function addTabBar() {
+  if (document.querySelector(".tab-bar")) return;
+  const links = [...document.querySelectorAll(".nav > a.nav-link")];
+  if (!links.length) return;
+
+  const bar = document.createElement("nav");
+  bar.className = "tab-bar";
+  bar.setAttribute("aria-label", "Main");
+
+  links.forEach((link) => {
+    const href = link.getAttribute("href");
+    const isActive = link.classList.contains("active");
+    const tab = document.createElement("a");
+    tab.href = href;
+    tab.className = isActive ? "tab-link active" : "tab-link";
+    if (isActive) tab.setAttribute("aria-current", "page");
+    tab.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${TAB_ICONS[href] || ""}</svg><span></span>`;
+    tab.querySelector("span").textContent = link.textContent.trim();
+    bar.appendChild(tab);
+  });
+
+  document.body.appendChild(bar);
+  document.body.classList.add("has-tab-bar");
 }
