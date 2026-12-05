@@ -3029,3 +3029,26 @@ main:focus {
 canvas {
   max-width: 100%;
 }
+
+/* ===== About page: founder quote ===== */
+.about-quote {
+  margin: 16px 0;
+  padding: 4px 0 4px 18px;
+  border-left: 3px solid var(--gold);
+}
+
+.about-quote p {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: 21px;
+  line-height: 1.4;
+  margin: 0 0 6px;
+}
+
+.about-quote .about-quote-by {
+  font-family: inherit;
+  font-style: normal;
+  font-size: 13px;
+  color: var(--text-muted);
+  margin: 0;
+}
