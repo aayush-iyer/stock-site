@@ -14,7 +14,25 @@ let resultsHTML = "";    // the results screen, kept so "Back to results" can sh
 
 function show(html) {
   lessonRoot.innerHTML = html;
-  lessonRoot.scrollIntoView({ behavior: "smooth", block: "start" });
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  lessonRoot.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+}
+
+// Sources list (folded), then when the level was last checked and a "Report a mistake" email link
+function sourcesHTML(list) {
+  return (list || []).length
+    ? `<details class="lesson-sources"><summary>Sources</summary><ul>${list
+        .map((s) => `<li><a href="${s.url}" target="_blank" rel="noopener">${s.title}</a></li>`).join("")}</ul></details>`
+    : "";
+}
+
+function checkedHTML(part) {
+  const date = lessonInfo.checked
+    ? new Date(lessonInfo.checked + "T00:00:00").toLocaleDateString("en-SG", { day: "numeric", month: "long", year: "numeric" })
+    : "";
+  const subject = encodeURIComponent(`Mistake in "${lessonInfo.title}"${part ? ` (${part})` : ""}`);
+  const body = encodeURIComponent("What's wrong, and where (which card or question)?\n\n\nA source that shows the right information (if you have one):\n");
+  return `<p class="lesson-checked">${date ? `Facts last checked ${date} · ` : ""}<a href="mailto:thetradingroom.sg@gmail.com?subject=${subject}&amp;body=${body}">Report a mistake</a> · <a href="about.html#editorial">How we check lessons</a></p>`;
 }
 
 // Mix up the answer order each time, so replays test understanding, not memory of positions
@@ -125,10 +143,7 @@ function showResults() {
        <button type="button" class="range-btn" data-action="deeper">${content.deeper.title} →</button></div>`
     : "";
 
-  const sources = (content.sources || []).length
-    ? `<details class="lesson-sources"><summary>Sources</summary><ul>${content.sources
-        .map((s) => `<li><a href="${s.url}" target="_blank" rel="noopener">${s.title}</a></li>`).join("")}</ul></details>`
-    : "";
+  const sources = sourcesHTML(content.sources) + checkedHTML();
 
   resultsHTML = `
     <div class="result">
@@ -152,10 +167,7 @@ function showResults() {
 // ===== Go deeper: one extra card, reached from the results screen =====
 function showDeeper() {
   const d = content.deeper;
-  const sources = (d.sources || []).length
-    ? `<details class="lesson-sources"><summary>Sources</summary><ul>${d.sources
-        .map((s) => `<li><a href="${s.url}" target="_blank" rel="noopener">${s.title}</a></li>`).join("")}</ul></details>`
-    : "";
+  const sources = sourcesHTML(d.sources) + checkedHTML("Go deeper");
   show(`
     <div class="lesson-top">
       <span class="level-number">${lessonInfo.title} · Go deeper</span>
