@@ -64,7 +64,7 @@ const TOUR_STEPS = [
     title: "Learn as a game",
     body: "Earn stars and XP. Get 3 out of 5 in a level's quiz to pass and unlock the next one." },
   { page: "learn.html", target: "#level-map",
-    title: "38 levels, 7 worlds",
+    title: "8 worlds of short levels",
     body: "From budgeting and credit to CPF and building a portfolio. Each takes about 5 minutes. The glossary and calculators are linked at the top of this page." },
 
   // ----- Challenges -----

@@ -10,6 +10,7 @@ const WORLDS = [
   { id: "protect",   name: "Protecting yourself",  icon: "🛡️", blurb: "Insurance, scams and keeping your accounts safe." },
   { id: "basics",    name: "Investing basics",     icon: "🌱", blurb: "How the stock market works." },
   { id: "portfolio", name: "Building a portfolio", icon: "🧱", blurb: "Investing sensibly for the long run." },
+  { id: "choosing",  name: "Choosing investments", icon: "🔍", blurb: "How to research and judge an investment yourself, step by step." },
   { id: "singapore", name: "Singapore money",      icon: "🇸🇬", blurb: "CPF, housing, tax and other money rules here at home." },
   { id: "goals",     name: "Life goals",           icon: "🎯", blurb: "Planning for jobs, big purchases and the future." },
 ];
@@ -106,7 +107,33 @@ const LESSONS = [
     title: "Investing, trading or gambling?",
     summary: "The habits that separate long-term investing from gambling, and the mind traps everyone falls into." },
 
-  // --- World 6: Singapore money ---
+  // --- World 6: Choosing investments ---
+  { id: "researching-a-company", world: "choosing", minutes: 5, ready: true, checked: "2026-12-05",
+    title: "Researching a company",
+    summary: "What a business sells, who pays for it, and where to find the facts before you invest." },
+  { id: "reading-the-numbers", world: "choosing", minutes: 6, ready: true, checked: "2026-12-05",
+    title: "Reading the numbers",
+    summary: "Revenue, profit, margins, cash flow and debt: what a company's results really tell you." },
+  { id: "cheap-or-expensive", world: "choosing", minutes: 6, ready: true, checked: "2026-12-05",
+    title: "Cheap or expensive?",
+    summary: "P/E, price-to-book and dividend yield, how to compare them fairly, and the \"value trap\"." },
+  { id: "investing-on-sgx", world: "choosing", minutes: 5, ready: false,
+    title: "Investing on SGX",
+    summary: "The STI, blue chips, REITs, board lots and your CDP account." },
+  { id: "placing-an-order", world: "choosing", minutes: 5, ready: false,
+    title: "Placing an order",
+    summary: "Market and limit orders, the bid-ask spread, settlement and trading fees." },
+  { id: "red-flags", world: "choosing", minutes: 5, ready: false,
+    title: "Red flags",
+    summary: "Hype, \"hot tips\", penny stocks and the warning signs in a company's numbers." },
+  { id: "brain-vs-market", world: "choosing", minutes: 5, ready: false,
+    title: "Your brain vs the market",
+    summary: "Fear, greed, overconfidence and the other mind traps that cost investors money." },
+  { id: "investing-checklist", world: "choosing", minutes: 5, ready: false,
+    title: "Your investing checklist",
+    summary: "Putting it all together: a simple, repeatable process before you invest." },
+
+  // --- World 7: Singapore money ---
   { id: "tbills-ssbs", world: "singapore", minutes: 5, ready: true, checked: "2026-11-30",
     title: "T-bills and Savings Bonds",
     summary: "Singapore's lowest-risk ways to earn interest, and how they compare with a bank deposit." },
@@ -126,7 +153,7 @@ const LESSONS = [
     title: "Income tax in Singapore",
     summary: "How Singapore's income tax works, when you start paying it, and common reliefs." },
 
-  // --- World 7: Life goals ---
+  // --- World 8: Life goals ---
   { id: "money-goals", world: "goals", minutes: 4, ready: true, checked: "2026-11-30",
     title: "Setting money goals",
     summary: "Turning \"I want to save\" into clear goals with an amount, a date and a plan." },

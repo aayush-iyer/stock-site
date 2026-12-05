@@ -67,7 +67,7 @@ const CHALLENGES = [
     check: () => ({ current: passedLevels().length, target: 5 }) },
 
   { id: "world-explorer", group: "learning", name: "World explorer", xp: 75,
-    goal: "Pass at least one level in all 7 worlds.",
+    goal: "Pass at least one level in every world.",
     check: () => ({ current: new Set(passedLevels().map((l) => l.world)).size, target: WORLDS.length }) },
 
   { id: "perfectionist", group: "learning", name: "Perfectionist", xp: 50,
@@ -86,7 +86,7 @@ const CHALLENGES = [
     } },
 
   { id: "graduate", group: "learning", name: "Graduate", xp: 150,
-    goal: "Pass all 38 levels.",
+    goal: "Pass every level.",
     check: () => ({ current: passedLevels().length, target: LESSONS.length }) },
 
   // --- Investing habits ---
