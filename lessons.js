@@ -190,7 +190,21 @@ function totalXP() {
 }
 
 // A level is open if it's the first in its world, or the level before it (same world) has at least 1 star
+// Preview mode for testers and demos: add ?preview to any page's address to unlock every level
+// for the rest of that browser tab's visit. Normal visitors still unlock levels one by one.
+const PREVIEW_ALL = (() => {
+  try {
+    if (new URLSearchParams(window.location.search).has("preview")) {
+      sessionStorage.setItem("previewAll", "1");
+    }
+    return sessionStorage.getItem("previewAll") === "1";
+  } catch {
+    return false;
+  }
+})();
+
 function isUnlocked(lesson) {
+  if (PREVIEW_ALL) return true;
   const inWorld = LESSONS.filter((l) => l.world === lesson.world);
   const index = inWorld.findIndex((l) => l.id === lesson.id);
   return index === 0 || starsEarned(inWorld[index - 1].id) > 0;
