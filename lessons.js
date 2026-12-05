@@ -126,10 +126,10 @@ const LESSONS = [
   { id: "red-flags", world: "choosing", minutes: 5, ready: true, checked: "2026-12-05",
     title: "Red flags",
     summary: "Hype, \"hot tips\", penny stocks and the warning signs in a company's numbers." },
-  { id: "brain-vs-market", world: "choosing", minutes: 5, ready: false,
+  { id: "brain-vs-market", world: "choosing", minutes: 5, ready: true, checked: "2026-12-06",
     title: "Your brain vs the market",
     summary: "Fear, greed, overconfidence and the other mind traps that cost investors money." },
-  { id: "investing-checklist", world: "choosing", minutes: 5, ready: false,
+  { id: "investing-checklist", world: "choosing", minutes: 5, ready: true, checked: "2026-12-06",
     title: "Your investing checklist",
     summary: "Putting it all together: a simple, repeatable process before you invest." },
 
