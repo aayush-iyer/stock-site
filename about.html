@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About · The Trading Room</title>
+    <meta name="description" content="Who runs The Trading Room, why it exists, how it's funded, and how lessons are researched, checked and corrected.">
+
+    <!-- Fonts: Cormorant Garamond (headings), Fraunces (numbers), Lato (text) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Fraunces:opsz,wght@9..144,400&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="theme.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-client.js" defer></script>
+    <script src="auth.js" defer></script>
+  </head>
+  <body>
+
+    <!-- ===== Top navigation bar ===== -->
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="index.html" class="logo">The Trading Room</a>
+        <nav class="nav" aria-label="Main">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="markets.html" class="nav-link">Markets</a>
+          <a href="portfolio.html" class="nav-link">Portfolio</a>
+          <a href="learn.html" class="nav-link">Learn</a>
+          <a href="challenges.html" class="nav-link">Challenges</a>
+          <button type="button" class="theme-toggle" aria-label="Switch theme">☀</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container legal-page">
+      <div class="markets-head">
+        <p class="label">Who we are</p>
+        <h1 class="greeting">About The Trading Room</h1>
+        <p class="markets-intro">A free, no-agenda practice platform that teaches young Singaporeans to invest sensibly, not gamble.</p>
+      </div>
+
+      <!-- Jump links -->
+      <nav class="legal-jump" aria-label="On this page">
+        <a href="#why" class="card-link">Why it exists</a>
+        <a href="#who" class="card-link">Who runs it</a>
+        <a href="#funding" class="card-link">How it's funded</a>
+        <a href="#editorial" class="card-link">Editorial policy</a>
+        <a href="#contact" class="card-link">Contact</a>
+      </nav>
+
+      <!-- ===== Why ===== -->
+      <section id="why" class="card legal-card">
+        <h2>Why it exists</h2>
+        <p>Many young people's first contact with investing is a viral video, a "hot tip" from a group chat, or an app that makes trading feel like a game. That's how people end up gambling with money they can't afford to lose, or falling for scams.</p>
+        <p>The Trading Room is a safe place to learn first. You can:</p>
+        <ul>
+          <li><strong>Learn</strong> through short levels on budgeting, credit, insurance, scams, investing and Singapore money rules like CPF.</li>
+          <li><strong>Practise</strong> with a pretend US$100,000 account using real market prices, so mistakes cost nothing.</li>
+          <li><strong>Build good habits</strong>: challenges and the leaderboard reward diversifying, patience and steady results, not big bets or lots of trading.</li>
+        </ul>
+      </section>
+
+      <!-- ===== Who ===== -->
+      <section id="who" class="card legal-card">
+        <h2>Who runs it</h2>
+        <p>The Trading Room was built and is run by <strong>Aayush</strong>, a full-time National Serviceman in Singapore with a strong interest in finance. It started as a personal project and is now being developed so that schools, youth groups and financial-literacy programmes can use it.</p>
+        <p>It's an independent student project. It isn't part of, endorsed by, or connected to any bank, broker, insurer, fund company or government agency.</p>
+        <p>We aren't financial advisers licensed by the Monetary Authority of Singapore (MAS), and nothing here is financial advice. See the <a href="legal.html#disclaimer" class="card-link">disclaimer</a>.</p>
+      </section>
+
+      <!-- ===== Funding ===== -->
+      <section id="funding" class="card legal-card">
+        <h2>How it's funded</h2>
+        <p>Right now, it isn't. The site runs on free plans and the builder's own time.</p>
+        <ul>
+          <li><strong>No ads</strong>, no sponsored content and no paid placements.</li>
+          <li><strong>No affiliate or referral links.</strong> We don't earn anything if you open an account, buy a product or click a link.</li>
+          <li><strong>No selling of data.</strong> See the <a href="legal.html#privacy" class="card-link">privacy notice</a>.</li>
+        </ul>
+        <p>If we ever accept a grant or support from an organisation, we'll name it on this page, and it won't get any say over what lessons teach.</p>
+      </section>
+
+      <!-- ===== Editorial and independence policy ===== -->
+      <section id="editorial" class="card legal-card">
+        <h2>Editorial and independence policy</h2>
+        <p>How we decide what goes into lessons, and how we keep it accurate and neutral.</p>
+
+        <h3>We teach how to judge, never what to buy</h3>
+        <ul>
+          <li>No "buy", "sell" or "hold" opinions on any stock, fund or other product.</li>
+          <li>No rankings or "best of" lists of products, providers or apps.</li>
+          <li>Examples use made-up companies, or real names only to explain how something works in general.</li>
+          <li>Stock pages show market data for practice. Showing a stock doesn't mean we think it's a good or bad investment.</li>
+        </ul>
+
+        <h3>How lessons are researched</h3>
+        <ul>
+          <li>Every fact, rate, rule and number is checked against an official Singapore source where one exists, such as MoneySense, MAS, CPF Board, IRAS, HDB, SGX and the Singapore Police Force (ScamShield). Otherwise we use the primary source, such as the US SEC or a company's own filings.</li>
+          <li>If we can't verify a figure, we leave it out.</li>
+          <li>Example numbers are worked out with code, not by hand, to avoid arithmetic slips.</li>
+          <li>Every level lists its sources and the date it was last checked, on its results screen.</li>
+          <li>Lessons are drafted with the help of AI writing tools, then checked line by line against those sources before they go live.</li>
+        </ul>
+
+        <h3>Keeping lessons up to date</h3>
+        <p>Government rules and rates change, often once a year. We review every level at least once a year, and sooner when a rule we teach changes. Each level's "last checked" date shows when that was.</p>
+
+        <h3>Independent review</h3>
+        <p>The lessons haven't yet been reviewed by an outside, qualified person. We're working on that, and we'll say on each level when it has been.</p>
+
+        <h3>Spotted a mistake?</h3>
+        <p>Please tell us. Every level has a <strong>"Report a mistake"</strong> link, or you can email <a href="mailto:thetradingroom.sg@gmail.com?subject=Mistake%20on%20The%20Trading%20Room" class="card-link">thetradingroom.sg@gmail.com</a>. We aim to check every report within a week. If something was wrong, we fix it and update the level's "last checked" date.</p>
+
+        <h3>Investing, not gambling</h3>
+        <p>Rewards on this site (stars, badges, challenges and the leaderboard) are for learning and steady habits, never for making the most profit or trading the most.</p>
+      </section>
+
+      <!-- ===== Contact ===== -->
+      <section id="contact" class="card legal-card">
+        <h2>Contact</h2>
+        <p>Questions, feedback, corrections, or interested in using The Trading Room with a class or group? Email <a href="mailto:thetradingroom.sg@gmail.com" class="card-link">thetradingroom.sg@gmail.com</a>.</p>
+      </section>
+    </main>
+
+  </body>
+</html>
