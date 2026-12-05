@@ -1,4 +1,4 @@
-// ===== Level player: cards → 5-question quiz → results (stars, XP, unlock) =====
+// ===== Level player: cards → 5-question quiz → results (stars, XP, unlock) → optional "Go deeper" card =====
 // The level's content comes from lessons/<id>.js, which calls registerLesson({...}).
 
 const lessonRoot = document.querySelector("#lesson-root");
@@ -10,6 +10,7 @@ let cardIndex = 0;
 let questions = [];     // quiz questions with shuffled options
 let questionIndex = 0;
 let score = 0;
+let resultsHTML = "";    // the results screen, kept so "Back to results" can show it again without re-saving
 
 function show(html) {
   lessonRoot.innerHTML = html;
@@ -118,12 +119,18 @@ function showResults() {
        <a class="card-link" href="${content.mission.link}">${content.mission.label} →</a></div>`
     : "";
 
+  // Optional extra card on how to actually do it in real life (only some levels have one)
+  const deeper = passed && content.deeper
+    ? `<div class="result-mission result-deeper"><p class="label">Go deeper · optional</p><p>${content.deeper.teaser}</p>
+       <button type="button" class="range-btn" data-action="deeper">${content.deeper.title} →</button></div>`
+    : "";
+
   const sources = (content.sources || []).length
     ? `<details class="lesson-sources"><summary>Sources</summary><ul>${content.sources
         .map((s) => `<li><a href="${s.url}" target="_blank" rel="noopener">${s.title}</a></li>`).join("")}</ul></details>`
     : "";
 
-  show(`
+  resultsHTML = `
     <div class="result">
       <p class="level-number">${lessonInfo.title}</p>
       <div class="result-stars" aria-label="${stars} of 3 stars">${starIcons}</div>
@@ -131,12 +138,34 @@ function showResults() {
       <p class="result-score">${score} out of ${total} correct · +${stars * XP_PER_STAR} XP${best > stars ? ` · your best is still ${best}★` : ""}</p>
       ${nextHTML}
       ${mission}
+      ${deeper}
       <div class="lesson-nav result-actions">
         <button type="button" class="range-btn" data-action="retry">${passed ? "Replay for more stars" : "Try the quiz again"}</button>
         <button type="button" class="range-btn" data-action="review">Review the cards</button>
         <a class="range-btn" href="learn.html">All levels</a>
       </div>
       ${sources}
+    </div>`;
+  show(resultsHTML);
+}
+
+// ===== Go deeper: one extra card, reached from the results screen =====
+function showDeeper() {
+  const d = content.deeper;
+  const sources = (d.sources || []).length
+    ? `<details class="lesson-sources"><summary>Sources</summary><ul>${d.sources
+        .map((s) => `<li><a href="${s.url}" target="_blank" rel="noopener">${s.title}</a></li>`).join("")}</ul></details>`
+    : "";
+  show(`
+    <div class="lesson-top">
+      <span class="level-number">${lessonInfo.title} · Go deeper</span>
+    </div>
+    <h1 class="greeting lesson-title">${d.title}</h1>
+    <div class="lesson-body">${d.body}</div>
+    ${sources}
+    <div class="lesson-nav">
+      <button type="button" class="range-btn" data-action="back-to-results">← Back to results</button>
+      <span></span>
     </div>`);
 }
 
@@ -157,6 +186,8 @@ lessonRoot.addEventListener("click", (event) => {
       break;
     case "retry": startQuiz(); break;
     case "review": cardIndex = 0; showCard(); break;
+    case "deeper": showDeeper(); break;
+    case "back-to-results": show(resultsHTML); break;
   }
 });
 

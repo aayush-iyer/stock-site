@@ -3004,3 +3004,10 @@ a.level-link:hover {
 main:focus {
   outline: none;
 }
+
+/* "Go deeper" button on the results screen */
+.result-deeper .range-btn {
+  border-color: var(--gold);
+  color: var(--gold);
+  font-weight: 700;
+}
