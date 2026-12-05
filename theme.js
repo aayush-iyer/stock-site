@@ -91,7 +91,7 @@ function addTabBar() {
 
   const bar = document.createElement("nav");
   bar.className = "tab-bar";
-  bar.setAttribute("aria-label", "Main");
+  bar.setAttribute("aria-label", "Main tabs");   // distinct from the header's "Main" nav, which stays visible
 
   links.forEach((link) => {
     const href = link.getAttribute("href");
