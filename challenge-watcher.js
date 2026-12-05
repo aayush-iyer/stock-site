@@ -11,12 +11,20 @@ function showNextToast() {
   if (toastShowing || !toastQueue.length) return;
   toastShowing = true;
 
+  // The pop-up is a link, so it sits inside a separate live region that screen readers announce
+  // (a link can't itself have role="status")
+  let region = document.querySelector("#toast-region");
+  if (!region) {
+    region = document.createElement("div");
+    region.id = "toast-region";
+    region.setAttribute("role", "status");
+    document.body.append(region);
+  }
   const toast = document.createElement("a");
   toast.className = "toast badge-toast";
   toast.href = "challenges.html";
-  toast.setAttribute("role", "status");   // screen readers announce it
   toast.innerHTML = toastQueue.shift();
-  document.body.append(toast);
+  region.append(toast);
 
   setTimeout(() => {
     toast.remove();
