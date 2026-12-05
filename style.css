@@ -574,7 +574,7 @@ a {
 /* ===== Tablets (narrower than 860px): numbers panel goes under the chart ===== */
 @media (max-width: 860px) {
   .stock-top {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .stock-side {
@@ -869,7 +869,7 @@ a {
 /* Tablets and phones: greeting → portfolio card → search */
 @media (max-width: 760px) {
   .home-hero {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
       "greet"
       "card"
@@ -1513,7 +1513,7 @@ body {
 /* On phones, the chart sits above the legend */
 @media (max-width: 760px) {
   .alloc-card {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .alloc-chart-wrap {
@@ -2183,7 +2183,7 @@ a.level-link:hover {
 /* ===== Glossary page ===== */
 .glossary-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
   gap: 16px;
   margin: 0 0 32px;
 }
@@ -3010,4 +3010,22 @@ main:focus {
   border-color: var(--gold);
   color: var(--gold);
   font-weight: 700;
+}
+/* ===== Level results: "Facts last checked" + "Report a mistake" (lesson-player.js) ===== */
+.lesson-checked {
+  text-align: left;
+  margin: 10px 0 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.lesson-checked a {
+  color: var(--gold);
+  text-decoration: underline;
+}
+
+/* ===== Reflow at 320px (WCAG 1.4.10): a chart canvas that hasn't been drawn yet keeps the browser's
+   default 300px width, which overflows tiny screens. Never let a canvas be wider than its box. ===== */
+canvas {
+  max-width: 100%;
 }

@@ -96,8 +96,8 @@ function renderQuote(symbol, q, profile, m, peers) {
       </div>
 
       <!-- Right: the main numbers -->
-      <aside class="stock-side explain-scope">
-        <h3 class="stats-title side-title">At a glance</h3>
+      <section class="stock-side explain-scope" aria-label="At a glance and practice trade">
+        <h2 class="stats-title side-title">At a glance</h2>
         <dl class="side-stats">
           <div><dt>Open</dt><dd>${formatMoney(q.o)}</dd></div>
           <div><dt>Prev. close</dt><dd>${formatMoney(q.pc)}</dd></div>
@@ -110,12 +110,12 @@ function renderQuote(symbol, q, profile, m, peers) {
         ${rangeBar(q.c, m["52WeekLow"], m["52WeekHigh"])}
         <p class="stat-explain" hidden></p>
         ${tradePanelHTML(symbol)}
-      </aside>
+      </section>
     </div>
 
     <!-- Below the chart -->
     <div class="explain-scope">
-      <h3 class="stats-title">Key stats</h3>
+      <h2 class="stats-title">Key stats</h2>
       <dl class="quote-stats">
         ${statRow("pe", "P/E ratio", formatNumber(m.peTTM ?? m.peBasicExclExtraTTM))}
         ${statRow("eps", "EPS (12 mo)", formatMoneyOrDash(m.epsTTM ?? m.epsBasicExclExtraItemsTTM))}
@@ -128,7 +128,7 @@ function renderQuote(symbol, q, profile, m, peers) {
     ${aboutSection(profile)}
     ${peerChips(symbol, peers)}
 
-    <h3 class="stats-title">Latest news</h3>
+    <h2 class="stats-title">Latest news</h2>
     <div id="news-list" class="news-list">
       <p class="quote-message">Loading news…</p>
     </div>
@@ -584,7 +584,7 @@ function peerChips(symbol, peers) {
     .join("");
 
   return `
-    <h3 class="stats-title">Related companies</h3>
+    <h2 class="stats-title">Related companies</h2>
     <div class="peer-list">${chips}</div>`;
 }
 
@@ -597,7 +597,7 @@ function aboutSection(p) {
     : "—";
 
   return `
-    <h3 class="stats-title">About ${p.name}</h3>
+    <h2 class="stats-title">About ${p.name}</h2>
     <dl class="quote-stats">
       <div><dt>Industry</dt><dd class="text-dd">${p.finnhubIndustry || "—"}</dd></div>
       <div><dt>Country</dt><dd class="text-dd">${p.country || "—"}</dd></div>
@@ -860,7 +860,7 @@ function tradePanelHTML(symbol) {
   pendingTrade = null;
   return `
     <div class="trade-panel" data-symbol="${symbol}">
-      <h3 class="stats-title side-title">Practice trade</h3>
+      <h2 class="stats-title side-title">Practice trade</h2>
       <div class="range-buttons" role="group" aria-label="Buy or sell">
         <button type="button" class="range-btn active" data-side="buy" aria-pressed="true">Buy</button>
         <button type="button" class="range-btn" data-side="sell" aria-pressed="false">Sell</button>

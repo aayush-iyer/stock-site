@@ -222,7 +222,7 @@ filterInput.addEventListener("input", () => {
 function goToPage(newPage) {
   page = newPage;
   renderPage();
-  document.querySelector("#dir-title").scrollIntoView({ behavior: "smooth", block: "start" });
+  document.querySelector("#dir-title").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
 }
 prevBtn.addEventListener("click", () => goToPage(page - 1));
 nextBtn.addEventListener("click", () => goToPage(page + 1));

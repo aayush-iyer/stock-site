@@ -587,6 +587,6 @@ resetConfirm.addEventListener("click", (event) => {
     resetConfirm.hidden = true;
     resetBtn.hidden = false;
     loadPortfolio();
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   }
 });
