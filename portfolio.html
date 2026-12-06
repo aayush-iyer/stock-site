@@ -15,6 +15,7 @@
     <script src="portfolio.js" defer></script>
     <script src="currency.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="portfolio-notes.js" defer></script>
     <script src="portfolio-page.js" defer></script>
     <script src="lessons.js" defer></script>
     <script src="pins.js" defer></script>
@@ -85,8 +86,18 @@
           </div>
           <div class="alloc-side">
             <ul id="alloc-legend" class="alloc-legend"></ul>
-            <p id="alloc-tip" class="alloc-tip"></p>
           </div>
+        </div>
+      </section>
+
+      <!-- Notes on your portfolio (filled in by portfolio-notes.js) -->
+      <section class="markets-section" aria-labelledby="notes-title">
+        <div class="section-head">
+          <h2 id="notes-title" class="stats-title">Notes on your portfolio</h2>
+          <span class="section-note">Things to notice, not advice</span>
+        </div>
+        <div class="card notes-card">
+          <ul id="notes-list" class="notes-list" aria-live="polite"></ul>
         </div>
       </section>
 

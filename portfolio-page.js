@@ -226,17 +226,8 @@ function drawAllocation(account, prices) {
     legend.append(li);
   });
 
-  // A short tip about diversification
-  const invested = total - account.cash;
-  const biggest = slices.find((s) => s.label !== "Cash" && s.label !== "Other");
-  const tip = document.querySelector("#alloc-tip");
-  if (!biggest) {
-    tip.textContent = "All cash for now. Once you buy, this shows how your money is spread out.";
-  } else if (Object.keys(account.holdings).length > 1 && invested > 0 && biggest.value / invested > 0.5) {    tip.textContent = `Over half of what you've invested is in ${biggest.label}. That's concentrated: one bad day for it moves your whole portfolio. Spreading money across different companies and sectors (diversifying) lowers that risk.`;
-  } else if (Object.keys(account.holdings).length === 1) {    tip.textContent = `Everything you've invested is in one stock (${biggest.label}). Spreading money across different companies and sectors (diversifying) lowers your risk.`;
-  } else {
-    tip.textContent = "Your money is spread across several holdings. That's diversification, which lowers the risk of one company hurting your whole portfolio.";
-  }
+  // Notes about how the money is spread live in their own section now (portfolio-notes.js)
+  if (typeof showPortfolioNotes === "function") showPortfolioNotes(account, prices);
 
   // The doughnut chart itself
   const css = getComputedStyle(document.documentElement);
