@@ -26,9 +26,10 @@ function sourcesHTML(list) {
     : "";
 }
 
-function checkedHTML(part) {
-  const date = lessonInfo.checked
-    ? new Date(lessonInfo.checked + "T00:00:00").toLocaleDateString("en-SG", { day: "numeric", month: "long", year: "numeric" })
+// checked: the date to show. A Go deeper card can have its own (deeper.checked); otherwise the level's date is used.
+function checkedHTML(part, checked = lessonInfo.checked) {
+  const date = checked
+    ? new Date(checked + "T00:00:00").toLocaleDateString("en-SG", { day: "numeric", month: "long", year: "numeric" })
     : "";
   const subject = encodeURIComponent(`Mistake in "${lessonInfo.title}"${part ? ` (${part})` : ""}`);
   const body = encodeURIComponent("What's wrong, and where (which card or question)?\n\n\nA source that shows the right information (if you have one):\n");
@@ -167,7 +168,7 @@ function showResults() {
 // ===== Go deeper: one extra card, reached from the results screen =====
 function showDeeper() {
   const d = content.deeper;
-  const sources = sourcesHTML(d.sources) + checkedHTML("Go deeper");
+  const sources = sourcesHTML(d.sources) + checkedHTML("Go deeper", d.checked || lessonInfo.checked);
   show(`
     <div class="lesson-top">
       <span class="level-number">${lessonInfo.title} · Go deeper</span>

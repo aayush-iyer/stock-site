@@ -1,6 +1,9 @@
 // ===== Level 12 · Protecting yourself: How much insurance do you need? =====
 // Facts checked against the MAS / MoneySense Basic Financial Planning Guide (Oct 2023), MoneySense's fresh-entrant
 // example and CPF Board. Coverage examples calculated in code.
+// "Go deeper" card checked 6 Dec 2026 against MoneySense (Buying life insurance online: DPI, compareFIRST, honest
+// disclosure, 14-day free look; Interpreting your insurance documents: free look starts on receipt, review every
+// two to three years).
 
 registerLesson({
   id: "insurance-how-much",
@@ -98,6 +101,38 @@ registerLesson({
       explain: "Count existing cover, like DPS or employer insurance, towards your target so you only pay for the protection you're missing."
     }
   ],
+
+  deeper: {
+    checked: "2026-12-06",
+    title: "How to compare insurance policies",
+    teaser: "Using compareFIRST, buying with or without an adviser, the documents to read, and your 14-day free look. About 3 minutes.",
+    body: `
+      <p><strong>1. Compare on compareFIRST</strong></p>
+      <p><strong>compareFIRST</strong> (comparefirst.sg) lists the life insurance products sold to the public in Singapore, so you can compare features and premiums side by side. It only gives information: it doesn't sell anything.</p>
+      <p><strong>2. With an adviser, or without?</strong></p>
+      <ul>
+        <li><strong>With a financial adviser representative:</strong> they look at your goals, needs and situation before recommending a policy, and must check it suits you.</li>
+        <li><strong>Direct Purchase Insurance (DPI):</strong> simpler term and whole life policies you buy yourself, often online, with no advice. They're priced without distribution costs, so premiums are lower than comparable policies. But you have to judge for yourself whether it suits you.</li>
+      </ul>
+      <p><strong>3. Read the documents before you sign</strong></p>
+      <ul>
+        <li>The <strong>product summary</strong> and <strong>policy illustration</strong>: what's covered, for how long, and what's <strong>excluded</strong>.</li>
+        <li><strong>Sum assured:</strong> how much is paid out if the insured event happens.</li>
+        <li><strong>Guaranteed or not?</strong> Some benefits and cash values aren't guaranteed.</li>
+        <li><strong>Leaving early:</strong> you may get back less than you paid, or nothing, if you cancel later.</li>
+        <li><strong>Answer health questions honestly.</strong> Hiding a condition could mean your policy is voided just when you need it.</li>
+      </ul>
+      <p><strong>4. Changed your mind? Use the free look</strong></p>
+      <p>All life insurers give a <strong>14-day free-look period</strong>, starting from the day you receive your policy documents. If you cancel within it, you get your premiums back, minus any medical and other costs the insurer has paid.</p>
+      <p><strong>5. Keep it up to date</strong></p>
+      <p>MoneySense suggests reviewing your cover every two to three years, or when life changes, like marriage, a first home or a child. Keep a simple list of your policies, what they cover and when they end.</p>
+      <p>This explains how to compare. It isn't advice on which policy or insurer to choose.</p>`,
+    sources: [
+      { title: "MoneySense: Buying life insurance online", url: "https://www.moneysense.gov.sg/buying-life-insurance-online/" },
+      { title: "MoneySense: Interpreting your insurance documents", url: "https://www.moneysense.gov.sg/interpreting-your-insurance-documents/" },
+      { title: "compareFIRST: compare life insurance products", url: "https://www.comparefirst.sg" }
+    ]
+  },
 
   sources: [
     { title: "MAS: Basic Financial Planning Guide (Oct 2023)", url: "https://www.mas.gov.sg/-/media/mas/news/media-releases/2023/basic-financial-planning-guide-7-oct-2023.pdf" },

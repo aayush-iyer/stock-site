@@ -1,5 +1,7 @@
 // ===== Level 24 · Building a portfolio: Dollar-cost averaging =====
 // Facts checked against MAS MoneySense (Managing investment risk: dollar-cost averaging). Example calculated in code.
+// "Go deeper" card checked 6 Dec 2026 against MoneySense (Robo-advisers vs traditional advisers: $1 minimum, total
+// cost = platform fee + TER, check the MAS FID). Fees and returns in its examples are made up; calculated in code.
 
 registerLesson({
   id: "dca",
@@ -103,6 +105,39 @@ registerLesson({
       explain: "Sticking with the plan through dips is where DCA helps most. Stopping during falls misses the cheaper prices."
     }
   ],
+
+  deeper: {
+    checked: "2026-12-06",
+    title: "How to set up regular investing",
+    teaser: "Regular savings plans, robo-advisers, and the costs to compare before you start. About 3 minutes.",
+    body: `
+      <p><strong>1. Get the basics in place first</strong></p>
+      <p>Build an emergency fund and pay off expensive debt, like credit card balances, before you invest. Then pick an amount you can keep paying every month, even in a tight month.</p>
+      <p><strong>2. Two common ways to automate it</strong></p>
+      <ul>
+        <li><strong>Regular savings plans (RSPs):</strong> offered by some banks and brokers. A fixed sum is taken from your bank account each month to buy the same ETF or shares.</li>
+        <li><strong>Robo-advisers:</strong> you answer questions about your goals and risk, and the platform builds and rebalances a portfolio of funds for you. MoneySense notes that most in Singapore let you start with as little as $1 and have no minimum monthly amount.</li>
+      </ul>
+      <p><strong>3. Compare the costs</strong></p>
+      <ul>
+        <li><strong>Fee per purchase:</strong> fees hit small amounts hardest. In a made-up example, a $5 fee on a $100 monthly buy is <strong>5%</strong>, but a $1 fee is 1%.</li>
+        <li><strong>Robo-advisers:</strong> MoneySense's tip is to add the platform's yearly fee to the funds' Total Expense Ratio (TER) to get the true yearly cost. A 0.5% platform fee plus funds with a 0.2% TER costs <strong>0.7% a year</strong>.</li>
+        <li><strong>Why it matters:</strong> $300 a month for 20 years, at an example 5% yearly return before fees, grows to about <strong>$114,200</strong> with 0.7% yearly costs, but about <strong>$104,400</strong> with 1.5%. That's roughly <strong>$9,900</strong> less, from the same $72,000 paid in. (Real returns aren't steady or guaranteed.)</li>
+      </ul>
+      <p><strong>4. Other checks</strong></p>
+      <ul>
+        <li>Is the provider licensed? Search the <strong>MAS Financial Institutions Directory</strong>. MoneySense says not to use any platform that isn't on it.</li>
+        <li>Are the shares held in your own CDP account, or by the provider (a custodian account)?</li>
+        <li>Can you pause, stop or withdraw any time? Are there fees or lock-in periods?</li>
+        <li>What exactly does it buy? Read the factsheet for each fund.</li>
+      </ul>
+      <p>This explains how regular investing works. It isn't advice on which plan or platform to choose.</p>`,
+    sources: [
+      { title: "MoneySense: Investing in the digital age, robo-advisers vs traditional advisers", url: "https://www.moneysense.gov.sg/investments/robo-advisers/" },
+      { title: "MoneySense: Managing investment risk (dollar-cost averaging)", url: "https://www.moneysense.gov.sg/investments/investment-risk/" },
+      { title: "MAS: Financial Institutions Directory", url: "https://eservices.mas.gov.sg/fid" }
+    ]
+  },
 
   mission: {
     text: "Try DCA in your practice portfolio: pick one stock or ETF and buy a fixed amount, like $500, today. Then come back next week and buy $500 again, whatever the price.",

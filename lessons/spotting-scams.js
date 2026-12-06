@@ -1,6 +1,8 @@
 // ===== Level 13 · Protecting yourself: Spotting scams =====
 // Facts checked against the Singapore Police Force (Annual Scam and Cybercrime Brief 2025; police advisories on
 // government officials impersonation scams, 2024–2026).
+// "Go deeper" card (added 6 Dec 2026; cards and quiz untouched for the tester round) checked against ScamShield
+// (I've been scammed, last updated 3 Jun 2026: four steps, Police Hotline 1800-255-0000, repeat-scam warning).
 
 registerLesson({
   id: "spotting-scams",
@@ -110,6 +112,41 @@ registerLesson({
       explain: "Speed matters. Your bank may be able to stop or trace the transfer. Then make a police report."
     }
   ],
+
+  deeper: {
+    checked: "2026-12-06",
+    title: "What to do if you've been scammed",
+    teaser: "The four steps ScamShield says to take straight away, and how to avoid being scammed twice. About 2 minutes.",
+    body: `
+      <p>Act fast: the sooner you move, the better the chance of limiting your losses. ScamShield's four steps:</p>
+      <p><strong>1. Contact your bank immediately</strong></p>
+      <ul>
+        <li>Call your bank's <strong>anti-scam hotline</strong> (ScamShield lists them all), or use its <strong>Kill Switch</strong> to freeze your accounts quickly.</li>
+        <li>Speed matters: it's much harder for the police to recover money once it has been sent out of Singapore.</li>
+      </ul>
+      <p><strong>2. File a police report</strong></p>
+      <ul>
+        <li>Report online, or in person at a Neighbourhood Police Centre or Post.</li>
+        <li>Include as much detail as you can: the scammer's phone number, account details, and screenshots of chats, posts or ads.</li>
+        <li>For urgent help, call <strong>999</strong>. To share information about scams, call the Police Hotline on <strong>1800-255-0000</strong>.</li>
+      </ul>
+      <p><strong>3. Secure your accounts and tell your contacts</strong></p>
+      <ul>
+        <li>If your email or social media was hacked, change your password straight away and turn on two-factor authentication.</li>
+        <li>Tell all your contacts, and report it to the email or social media provider.</li>
+      </ul>
+      <p><strong>4. Report to the platform</strong></p>
+      <p>For shopping scams, also report the seller to the platform (for example, the marketplace app) so they can act against them.</p>
+      <p><strong>Watch out for a second scam</strong></p>
+      <p>ScamShield warns that scammers may come back pretending to be the authorities, to try to scam you again. Be extra careful with anyone who contacts you about your case or offers to get your money back, and check with 1799 first.</p>
+      <p><strong>Look after yourself too</strong></p>
+      <p>Being scammed can happen to anyone, and it's upsetting. Talk to family or friends. ScamShield also lists support services if you need more help.</p>
+      <p>Not sure if something is a scam? Call the 24/7 <strong>ScamShield Helpline at 1799</strong>.</p>`,
+    sources: [
+      { title: "ScamShield: I've been scammed", url: "https://www.scamshield.gov.sg/i-have-been-scammed/" },
+      { title: "ScamShield", url: "https://www.scamshield.gov.sg" }
+    ]
+  },
 
   sources: [
     { title: "SPF: Annual Scam and Cybercrime Brief 2025", url: "https://www.police.gov.sg/-/media/SPF/Advisories/Scams/Annual-Scam-and-Cybercrime-Brief-2025.pdf" },
