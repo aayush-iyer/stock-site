@@ -12,8 +12,63 @@ let questionIndex = 0;
 let score = 0;
 let resultsHTML = "";    // the results screen, kept so "Back to results" can show it again without re-saving
 
+// ===== Hidden draft translations: lesson.html?id=<id>&lang=zh|ms|ta&draft =====
+// Loads lessons/drafts/<id>.<lang>.js instead of the English level. Nothing links here, every screen says it's an
+// unreviewed draft, and quiz results are never saved, until a fluent speaker has checked the translation.
+// Without "&draft" (or with an unknown language) the page is the normal English level, exactly as before.
+const EN_UI = {
+  card: (n, t) => `Card ${n} of ${t}`, back: "← Back", next: "Next →", startQuiz: "Start the quiz →",
+  question: (n, t) => `Quiz · Question ${n} of ${t}`, score: "Score", correct: "✓ Correct!", wrong: "✗ Not quite.",
+  nextQuestion: "Next question →", seeResult: "See my result →", perfect: "Perfect score!", passed: "Level passed!",
+  close: "So close. You need 3 correct to pass.", outOf: (s, t) => `${s} out of ${t} correct`,
+  replay: "Replay for more stars", tryAgain: "Try the quiz again", review: "Review the cards", allLevels: "All levels",
+};
+const DRAFT_UI = {
+  zh: {
+    htmlLang: "zh-Hans-SG",
+    card: (n, t) => `第 ${n} 张，共 ${t} 张`, back: "← 上一张", next: "下一张 →", startQuiz: "开始测验 →",
+    question: (n, t) => `测验 · 第 ${n} 题，共 ${t} 题`, score: "得分", correct: "✓ 答对了！", wrong: "✗ 不太对。",
+    nextQuestion: "下一题 →", seeResult: "查看我的成绩 →", perfect: "满分！", passed: "过关了！",
+    close: "差一点！答对 3 题才能过关。", outOf: (s, t) => `${t} 题中答对 ${s} 题`,
+    replay: "再玩一次，争取更多星星", tryAgain: "再做一次测验", review: "复习卡片", allLevels: "所有关卡",
+    banner: "翻译草稿，尚未由精通中文的人士审核。", notSaved: "草稿模式，成绩不会保存",
+  },
+  ms: {
+    htmlLang: "ms-SG",
+    card: (n, t) => `Kad ${n} daripada ${t}`, back: "← Kembali", next: "Seterusnya →", startQuiz: "Mula kuiz →",
+    question: (n, t) => `Kuiz · Soalan ${n} daripada ${t}`, score: "Markah", correct: "✓ Betul!", wrong: "✗ Kurang tepat.",
+    nextQuestion: "Soalan seterusnya →", seeResult: "Lihat keputusan saya →", perfect: "Markah penuh!", passed: "Tahap lulus!",
+    close: "Hampir! Anda perlu 3 jawapan betul untuk lulus.", outOf: (s, t) => `${s} daripada ${t} betul`,
+    replay: "Main semula untuk lebih banyak bintang", tryAgain: "Cuba kuiz sekali lagi", review: "Ulang kaji kad", allLevels: "Semua tahap",
+    banner: "Draf terjemahan, belum disemak oleh penutur fasih bahasa Melayu.", notSaved: "Mod draf, keputusan tidak disimpan",
+  },
+  ta: {
+    htmlLang: "ta-SG",
+    card: (n, t) => `அட்டை ${n} / ${t}`, back: "← பின்செல்", next: "அடுத்து →", startQuiz: "வினாடி வினாவைத் தொடங்கு →",
+    question: (n, t) => `வினாடி வினா · கேள்வி ${n} / ${t}`, score: "மதிப்பெண்", correct: "✓ சரி!", wrong: "✗ சரியில்லை.",
+    nextQuestion: "அடுத்த கேள்வி →", seeResult: "என் முடிவைக் காட்டு →", perfect: "முழு மதிப்பெண்!", passed: "நிலை தேர்ச்சி!",
+    close: "கிட்டத்தட்ட! தேர்ச்சி பெற 3 சரியான பதில்கள் தேவை.", outOf: (s, t) => `${t} இல் ${s} சரி`,
+    replay: "கூடுதல் நட்சத்திரங்களுக்கு மீண்டும் விளையாடு", tryAgain: "வினாடி வினாவை மீண்டும் முயற்சி செய்", review: "அட்டைகளை மீண்டும் பார்", allLevels: "அனைத்து நிலைகளும்",
+    banner: "மொழிபெயர்ப்பு வரைவு, தமிழில் சரளமாகப் பேசும் ஒருவரால் இன்னும் சரிபார்க்கப்படவில்லை.", notSaved: "வரைவு முறை, முடிவுகள் சேமிக்கப்படாது",
+  },
+};
+const draftLang = (() => {
+  const params = new URLSearchParams(window.location.search);
+  const lang = params.get("lang");
+  return params.has("draft") && Object.hasOwn(DRAFT_UI, lang) ? lang : null;
+})();
+const ui = draftLang ? { ...EN_UI, ...DRAFT_UI[draftLang] } : EN_UI;
+const levelTitle = () => (draftLang && content && content.title) || lessonInfo.title;
+
+function draftBanner() {
+  if (!draftLang) return "";
+  return `<p class="draft-banner" role="note"><strong>${ui.banner}</strong>
+    <span lang="en">Draft translation, not yet checked by a fluent speaker. Progress isn't saved.
+    <a href="lesson.html?id=${encodeURIComponent(lessonId)}">Read the English level</a>.</span></p>`;
+}
+
 function show(html) {
-  lessonRoot.innerHTML = html;
+  lessonRoot.innerHTML = draftBanner() + html;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   lessonRoot.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
 }
@@ -58,14 +113,14 @@ function showCard() {
   const dots = content.cards.map((_, i) => `<span class="lesson-dot ${i <= cardIndex ? "on" : ""}"></span>`).join("");
   show(`
     <div class="lesson-top">
-      <span class="level-number">${lessonInfo.title} · Card ${cardIndex + 1} of ${total}</span>
+      <span class="level-number">${levelTitle()} · ${ui.card(cardIndex + 1, total)}</span>
       <div class="lesson-dots" aria-hidden="true">${dots}</div>
     </div>
     <h1 class="greeting lesson-title">${card.title}</h1>
     <div class="lesson-body">${card.body}</div>
     <div class="lesson-nav">
-      ${cardIndex > 0 ? `<button type="button" class="range-btn" data-action="prev">← Back</button>` : "<span></span>"}
-      <button type="button" class="btn-gold" data-action="next">${cardIndex === total - 1 ? "Start the quiz →" : "Next →"}</button>
+      ${cardIndex > 0 ? `<button type="button" class="range-btn" data-action="prev">${ui.back}</button>` : "<span></span>"}
+      <button type="button" class="btn-gold" data-action="next">${cardIndex === total - 1 ? ui.startQuiz : ui.next}</button>
     </div>`);
 }
 
@@ -81,8 +136,8 @@ function showQuestion() {
   const q = questions[questionIndex];
   show(`
     <div class="lesson-top">
-      <span class="level-number">Quiz · Question ${questionIndex + 1} of ${questions.length}</span>
-      <span class="level-number">Score: ${score}</span>
+      <span class="level-number">${ui.question(questionIndex + 1, questions.length)}</span>
+      <span class="level-number">${ui.score}: ${score}</span>
     </div>
     <h2 class="lesson-question">${q.q}</h2>
     <div class="quiz-options">
@@ -107,25 +162,27 @@ function answer(optionIndex) {
   const last = questionIndex === questions.length - 1;
   const feedback = lessonRoot.querySelector("#quiz-feedback");
   feedback.innerHTML = `
-    <p class="quiz-verdict ${right ? "up" : "down"}">${right ? "✓ Correct!" : "✗ Not quite."}</p>
+    <p class="quiz-verdict ${right ? "up" : "down"}">${right ? ui.correct : ui.wrong}</p>
     <p>${q.explain}</p>
-    <button type="button" class="btn-gold" data-action="next-question">${last ? "See my result →" : "Next question →"}</button>`;
+    <button type="button" class="btn-gold" data-action="next-question">${last ? ui.seeResult : ui.nextQuestion}</button>`;
   feedback.hidden = false;
 }
 
 // ===== Results =====
 function showResults() {
   const total = questions.length;
-  const stars = saveQuizResult(lessonInfo.id, score, total);
+  const stars = draftLang ? starsFor(score, total) : saveQuizResult(lessonInfo.id, score, total);   // drafts never save
   const best = starsEarned(lessonInfo.id);
   const passed = stars > 0;
   const next = nextLevelInWorld();
 
   const starIcons = [1, 2, 3].map((n) => `<span class="result-star ${n <= stars ? "on" : ""}">★</span>`).join("");
-  const message = stars === 3 ? "Perfect score!" : passed ? "Level passed!" : "So close. You need 3 correct to pass.";
+  const message = stars === 3 ? ui.perfect : passed ? ui.passed : ui.close;
 
   let nextHTML = "";
-  if (passed && next) {
+  if (draftLang) {
+    // Drafts: no "next level" link (the next level is in English and nothing was saved)
+  } else if (passed && next) {
     nextHTML = next.ready
       ? `<a class="btn-gold result-btn" href="lesson.html?id=${next.id}">Next level: ${next.title} →</a>`
       : `<p class="result-note">Next level unlocked: <strong>${next.title}</strong> (coming soon).</p>`;
@@ -148,17 +205,17 @@ function showResults() {
 
   resultsHTML = `
     <div class="result">
-      <p class="level-number">${lessonInfo.title}</p>
+      <p class="level-number">${levelTitle()}</p>
       <div class="result-stars" aria-label="${stars} of 3 stars">${starIcons}</div>
       <h1 class="greeting">${message}</h1>
-      <p class="result-score">${score} out of ${total} correct · +${stars * XP_PER_STAR} XP${best > stars ? ` · your best is still ${best}★` : ""}</p>
+      <p class="result-score">${ui.outOf(score, total)} · ${draftLang ? ui.notSaved : `+${stars * XP_PER_STAR} XP${best > stars ? ` · your best is still ${best}★` : ""}`}</p>
       ${nextHTML}
       ${mission}
       ${deeper}
       <div class="lesson-nav result-actions">
-        <button type="button" class="range-btn" data-action="retry">${passed ? "Replay for more stars" : "Try the quiz again"}</button>
-        <button type="button" class="range-btn" data-action="review">Review the cards</button>
-        <a class="range-btn" href="learn.html">All levels</a>
+        <button type="button" class="range-btn" data-action="retry">${passed ? ui.replay : ui.tryAgain}</button>
+        <button type="button" class="range-btn" data-action="review">${ui.review}</button>
+        <a class="range-btn" href="learn.html">${ui.allLevels}</a>
       </div>
       ${sources}
     </div>`;
@@ -208,8 +265,16 @@ lessonRoot.addEventListener("click", (event) => {
 // lessons/<id>.js calls this when it loads
 function registerLesson(data) {
   if (!data || data.id !== lessonId) return;
+  if ((data.lang || null) !== draftLang) return;   // English page only takes English; a draft page only its draft
   content = data;
-  document.title = `${lessonInfo.title} · The Trading Room`;
+  document.title = `${levelTitle()} · The Trading Room`;
+  if (draftLang) {
+    document.documentElement.lang = ui.htmlLang;
+    const robots = document.createElement("meta");   // keep unreviewed drafts out of search engines
+    robots.name = "robots";
+    robots.content = "noindex";
+    document.head.append(robots);
+  }
   cardIndex = 0;
   showCard();
 }
@@ -221,6 +286,15 @@ function startLevel() {
   }
   if (!lessonInfo.ready) {
     show(`<h1 class="greeting">${lessonInfo.title}</h1><p class="quote-message">This level is coming soon.</p>`);
+    return;
+  }
+  if (draftLang) {
+    // Drafts skip the lock (nothing is saved) and load from lessons/drafts/
+    const script = document.createElement("script");
+    script.src = `lessons/drafts/${lessonInfo.id}.${draftLang}.js`;
+    script.onerror = () => show(`<p class="quote-message">There's no draft translation of this level yet.
+      <a class="card-link" href="lesson.html?id=${encodeURIComponent(lessonInfo.id)}">Open the English level →</a></p>`);
+    document.head.append(script);
     return;
   }
   if (!isUnlocked(lessonInfo)) {
