@@ -132,6 +132,9 @@ const LESSONS = [
   { id: "investing-checklist", world: "choosing", minutes: 5, ready: true, checked: "2026-12-06",
     title: "Your investing checklist",
     summary: "Putting it all together: a simple, repeatable process before you invest." },
+  { id: "crypto-risky", world: "choosing", minutes: 6, ready: true, checked: "2026-12-06",
+    title: "Crypto, CFDs and other risky bets",
+    summary: "Why crypto and leveraged products like CFDs can lose you more than you expect, and how to protect yourself." },
 
   // --- World 7: Singapore money ---
   { id: "tbills-ssbs", world: "singapore", minutes: 5, ready: true, checked: "2026-11-30",
