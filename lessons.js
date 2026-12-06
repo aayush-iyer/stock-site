@@ -100,7 +100,7 @@ const LESSONS = [
   { id: "fees", world: "portfolio", minutes: 4, ready: true, checked: "2026-11-30",
     title: "Fees matter more than you think",
     summary: "How small yearly fees quietly eat a big share of your returns over the decades." },
-  { id: "dividends-tax", world: "portfolio", minutes: 5, ready: true, checked: "2026-11-30",
+  { id: "dividends-tax", world: "portfolio", minutes: 5, ready: true, checked: "2026-12-06",
     title: "Dividends and tax",
     summary: "How companies pay you to own them, and the tax a Singaporean pays on US dividends." },
   { id: "investing-not-gambling", world: "portfolio", minutes: 5, ready: true, checked: "2026-11-30",
@@ -166,7 +166,7 @@ const LESSONS = [
   { id: "retirement", world: "goals", minutes: 5, ready: true, checked: "2026-11-30",
     title: "Retirement planning",
     summary: "Why starting in your twenties makes such a difference, and how CPF fits in." },
-  { id: "financial-independence", world: "goals", minutes: 5, ready: true, checked: "2026-11-30",
+  { id: "financial-independence", world: "goals", minutes: 5, ready: true, checked: "2026-12-06",
     title: "Financial independence explained",
     summary: "What \"financially free\" really means, how people get there, and the myths around it." },
 ];

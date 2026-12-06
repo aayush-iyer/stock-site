@@ -1,6 +1,7 @@
 // ===== Level 26 · Building a portfolio: Dividends and tax =====
-// Facts checked against IRAS (dividends; gains from sale of shares) and Singapore broker/platform guides on the
-// 30% US dividend withholding tax (no US–Singapore income tax treaty). Not tax advice.
+// Facts checked against IRAS (dividends; gains from sale of shares) and the US IRS (30% withholding on dividends to
+// nonresident aliens; treaty list has no Singapore; Form W-8 BEN; Publication 519; nonresident estate tax).
+// Sources switched from robo-adviser articles to the IRS on 6 Dec 2026 (independence policy). Not tax advice.
 
 registerLesson({
   id: "dividends-tax",
@@ -107,7 +108,10 @@ registerLesson({
   sources: [
     { title: "IRAS: Dividends", url: "https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/what-is-taxable-what-is-not/dividends" },
     { title: "IRAS: Gains from sale of property, shares and financial instruments", url: "https://iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/what-is-taxable-what-is-not/gains-from-sale-of-property-shares-and-financial-instruments" },
-    { title: "StashAway: US estate tax and dividend withholding tax for Singapore investors (2026)", url: "https://www.stashaway.sg/r/dividend-withholding-tax-estate-tax-us-equities-singapore" },
-    { title: "Syfe: US withholding tax on dividends, a Singapore investor's guide", url: "https://www.syfe.com/magazine/us-withholding-tax-on-dividends-a-singapore-investors-guide/" }
+    { title: "IRS: Withholding on specific income (30% on dividends to nonresident aliens)", url: "https://www.irs.gov/individuals/international-taxpayers/withholding-on-specific-income" },
+    { title: "IRS: United States income tax treaties, A to Z (Singapore isn't listed)", url: "https://www.irs.gov/businesses/international-businesses/united-states-income-tax-treaties-a-to-z" },
+    { title: "IRS: About Form W-8 BEN", url: "https://www.irs.gov/forms-pubs/about-form-w-8-ben" },
+    { title: "IRS: Publication 519, US tax guide for aliens (capital gains)", url: "https://www.irs.gov/publications/p519" },
+    { title: "IRS: Some nonresidents with US assets must file estate tax returns", url: "https://irs.gov/individuals/international-taxpayers/some-nonresidents-with-u-s-assets-must-file-estate-tax-returns" }
   ]
 });

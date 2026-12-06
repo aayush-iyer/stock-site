@@ -106,9 +106,9 @@ registerLesson({
   ],
 
   mission: {
-    text: "Work out your own rough FI number: your monthly spending × 12 × 25. Then look up a broad index ETF like SPY and think about how regular investing could get you there.",
-    link: "markets.html",
-    label: "Go to Markets"
+    text: "Work out your own rough FI number: your monthly spending × 12 × 25. Then use the compound growth calculator to see how long regular investing might take to get there, and how much a higher or lower return changes it.",
+    link: "calculators.html",
+    label: "Open the calculators"
   },
 
   sources: [
