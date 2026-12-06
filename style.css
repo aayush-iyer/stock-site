@@ -3081,3 +3081,38 @@ canvas {
   font-size: 14px;
   color: var(--text-muted);
 }
+
+/* ===== Spot the scam (scam-game.html) ===== */
+.scam-message {
+  margin: 16px 0;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--gold);
+  border-radius: var(--radius-control);
+  background: var(--surface-raised);
+}
+.scam-message figcaption {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  overflow-wrap: anywhere;
+}
+.scam-message p {
+  margin: 0;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.scam-channel {
+  font-weight: 700;
+  color: var(--text);
+}
+.scam-choices {
+  grid-template-columns: 1fr 1fr;
+}
+.scam-clues {
+  margin: 6px 0 12px;
+  padding-left: 20px;
+}
+.scam-clues li {
+  margin-bottom: 4px;
+}
