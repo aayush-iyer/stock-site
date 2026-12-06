@@ -152,6 +152,9 @@ const LESSONS = [
   { id: "income-tax", world: "singapore", minutes: 5, ready: true, checked: "2026-11-30",
     title: "Income tax in Singapore",
     summary: "How Singapore's income tax works, when you start paying it, and common reliefs." },
+  { id: "ns-money", world: "singapore", minutes: 5, ready: true, checked: "2026-12-06",
+    title: "Money during NS",
+    summary: "Your NS allowance, budgeting on it, the NS HOME Awards, and NS pay and tax relief as an NSman." },
 
   // --- World 8: Life goals ---
   { id: "money-goals", world: "goals", minutes: 4, ready: true, checked: "2026-11-30",
