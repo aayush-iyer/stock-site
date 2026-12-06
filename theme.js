@@ -65,12 +65,12 @@ document.addEventListener("DOMContentLoaded", () => {
   addTabBar();
 });
 
-// 5. The same small footer on every page: practice-only reminder + About, Privacy & terms, Accessibility
+// 5. The same small footer on every page: practice-only reminder + About, Get help, Privacy & terms, Accessibility
 function addSiteFooter() {
   if (document.querySelector(".site-footer")) return;
   const footer = document.createElement("footer");
   footer.className = "site-footer";
-  footer.innerHTML = `<p>Practice money only · Not financial advice · <a href="about.html">About</a> · <a href="legal.html">Privacy &amp; terms</a> · <a href="accessibility.html">Accessibility</a></p>`;
+  footer.innerHTML = `<p>Practice money only · Not financial advice · <a href="about.html">About</a> · <a href="help.html">Get help</a> · <a href="legal.html">Privacy &amp; terms</a> · <a href="accessibility.html">Accessibility</a></p>`;
   document.body.appendChild(footer);
 }
 

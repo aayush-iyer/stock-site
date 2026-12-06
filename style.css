@@ -3052,3 +3052,32 @@ canvas {
   color: var(--text-muted);
   margin: 0;
 }
+
+/* ===== Where to get free help (help.html) ===== */
+.legal-card ol {
+  margin: 0 0 10px;
+  padding-left: 22px;
+}
+
+.help-list {
+  list-style: none;
+  padding-left: 0 !important;
+}
+
+.help-number {
+  font-family: var(--font-number);
+  font-size: 1.15em;
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
+.help-urgent {
+  border-left: 4px solid var(--loss);
+}
+
+.help-note {
+  font-size: 14px;
+  color: var(--text-muted);
+}

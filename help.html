@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Where to get free help · The Trading Room</title>
+    <meta name="description" content="Free, official help in Singapore for scams, debt, disputes with a bank or insurer, money for daily needs, gambling and emotional support.">
+
+    <!-- Fonts: Cormorant Garamond (headings), Fraunces (numbers), Lato (text) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Fraunces:opsz,wght@9..144,400&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="theme.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-client.js" defer></script>
+    <script src="auth.js" defer></script>
+  </head>
+  <body>
+
+    <!-- ===== Top navigation bar ===== -->
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="index.html" class="logo">The Trading Room</a>
+        <nav class="nav" aria-label="Main">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="markets.html" class="nav-link">Markets</a>
+          <a href="portfolio.html" class="nav-link">Portfolio</a>
+          <a href="learn.html" class="nav-link">Learn</a>
+          <a href="challenges.html" class="nav-link">Challenges</a>
+          <button type="button" class="theme-toggle" aria-label="Switch theme">☀</button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Every number and link checked on the organisation's own website on 6 Dec 2026:
+         ScamShield (I've been scammed), SPF hotline, Credit Counselling Singapore, FIDReC, MSF ComCare and
+         SupportGoWhere, MSF NCPG, Samaritans of Singapore, MAS. Re-check every December. -->
+    <main class="container legal-page">
+      <div class="markets-head">
+        <p class="label">You're not alone</p>
+        <h1 class="greeting">Where to get free help</h1>
+        <p class="markets-intro">Money problems happen to everyone. These official and non-profit services in Singapore can help, and most of them are free. We're not connected to any of them. Last checked 6 December 2026.</p>
+      </div>
+
+      <section class="card legal-card help-urgent" aria-labelledby="help-emergency">
+        <h2 id="help-emergency">In an emergency</h2>
+        <ul class="help-list">
+          <li><strong>Police:</strong> <a class="help-number" href="tel:999">999</a></li>
+          <li><strong>Ambulance or fire:</strong> <a class="help-number" href="tel:995">995</a></li>
+        </ul>
+      </section>
+
+      <section class="card legal-card" aria-labelledby="help-scams">
+        <h2 id="help-scams">I think I've been scammed</h2>
+        <ol>
+          <li><strong>Call your bank's anti-scam hotline now</strong>, or use its Kill Switch to freeze your accounts. Speed matters.</li>
+          <li><strong>File a police report</strong> online or at a Neighbourhood Police Centre. To share information about a scam, call the Police Hotline on <a class="help-number" href="tel:18002550000">1800-255-0000</a>.</li>
+          <li><strong>Not sure if it's a scam?</strong> Call the 24/7 ScamShield Helpline on <a class="help-number" href="tel:1799">1799</a>.</li>
+        </ol>
+        <p><a class="card-link" href="https://www.scamshield.gov.sg/i-have-been-scammed/" target="_blank" rel="noopener">ScamShield: what to do if you've been scammed ↗</a></p>
+      </section>
+
+      <section class="card legal-card" aria-labelledby="help-debt">
+        <h2 id="help-debt">I'm struggling with debt</h2>
+        <p><strong>Credit Counselling Singapore (CCS)</strong> is an independent non-profit that helps people with unsecured debt, like credit cards and personal loans. It runs free talks on managing debt, offers credit counselling, and can help arrange a Debt Management Programme with participating banks.</p>
+        <p>Call <a class="help-number" href="tel:62255227">6225 5227</a> or visit <a class="card-link" href="https://www.ccs.org.sg/" target="_blank" rel="noopener">ccs.org.sg ↗</a></p>
+        <p class="help-note">Never borrow from unlicensed moneylenders (loan sharks), however bad things feel.</p>
+      </section>
+
+      <section class="card legal-card" aria-labelledby="help-dispute">
+        <h2 id="help-dispute">I have a dispute with a bank or insurer</h2>
+        <p>The <strong>Financial Industry Disputes Resolution Centre (FIDReC)</strong> is independent and helps settle disputes between consumers and financial institutions, through mediation and then, if needed, adjudication. Filing a dispute is free.</p>
+        <p><a class="card-link" href="https://www.fidrec.com.sg/" target="_blank" rel="noopener">fidrec.com.sg ↗</a></p>
+      </section>
+
+      <section class="card legal-card" aria-labelledby="help-daily">
+        <h2 id="help-daily">I need help with daily living costs</h2>
+        <p><strong>ComCare</strong>, from the Ministry of Social and Family Development, gives financial help and social support to people who need help with daily living expenses. <strong>SupportGoWhere</strong> helps you find the government support schemes that fit your situation.</p>
+        <p><a class="card-link" href="https://www.msf.gov.sg/what-we-do/comcare" target="_blank" rel="noopener">ComCare ↗</a> · <a class="card-link" href="https://supportgowhere.life.gov.sg/" target="_blank" rel="noopener">SupportGoWhere ↗</a></p>
+      </section>
+
+      <section class="card legal-card" aria-labelledby="help-gambling">
+        <h2 id="help-gambling">Gambling is becoming a problem</h2>
+        <p>The <strong>National Council on Problem Gambling (NCPG)</strong> helpline and webchat are open daily, 8am to 11pm, for you or someone you're worried about. You can also apply for self-exclusion, or a visit limit, through NCPG.</p>
+        <p>Call <a class="help-number" href="tel:18006668668">1800-6-668-668</a> or visit <a class="card-link" href="https://www.msf.gov.sg/ncpg" target="_blank" rel="noopener">NCPG ↗</a></p>
+      </section>
+
+      <section class="card legal-card" aria-labelledby="help-talk">
+        <h2 id="help-talk">Money stress is getting too much</h2>
+        <p><strong>Samaritans of Singapore (SOS)</strong> has trained volunteers you can talk to at any hour, for emotional support or if you're in crisis.</p>
+        <ul class="help-list">
+          <li><strong>24-hour hotline:</strong> <a class="help-number" href="tel:1767">1767</a></li>
+          <li><strong>24-hour CareText (WhatsApp):</strong> <a class="help-number" href="https://wa.me/6591511767" target="_blank" rel="noopener">9151 1767</a></li>
+        </ul>
+      </section>
+
+      <section class="card legal-card" aria-labelledby="help-check">
+        <h2 id="help-check">Check before you trust</h2>
+        <ul>
+          <li><strong>Is a firm or adviser licensed?</strong> Search the <a class="card-link" href="https://eservices.mas.gov.sg/fid" target="_blank" rel="noopener">MAS Financial Institutions Directory ↗</a>.</li>
+          <li><strong>Is it on a warning list?</strong> See the <a class="card-link" href="https://www.mas.gov.sg/investor-alert-list" target="_blank" rel="noopener">MAS Investor Alert List ↗</a>. Not being on it doesn't mean someone is safe.</li>
+          <li><strong>Free, unbiased guides</strong> on saving, insurance and investing: <a class="card-link" href="https://www.moneysense.gov.sg/" target="_blank" rel="noopener">MoneySense ↗</a>, the government's financial education programme.</li>
+          <li><strong>Your CPF:</strong> balances, top-ups and schemes at <a class="card-link" href="https://www.cpf.gov.sg/" target="_blank" rel="noopener">cpf.gov.sg ↗</a>.</li>
+        </ul>
+      </section>
+
+      <section class="card legal-card">
+        <h2>Spotted something out of date?</h2>
+        <p>Phone numbers and services change. If something here is wrong, email <a href="mailto:thetradingroom.sg@gmail.com?subject=Help%20page%20update" class="card-link">thetradingroom.sg@gmail.com</a>.</p>
+      </section>
+    </main>
+
+  </body>
+</html>
