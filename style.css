@@ -3116,3 +3116,34 @@ canvas {
 .scam-clues li {
   margin-bottom: 4px;
 }
+
+/* ===== Calculators 4-6: CPF, emergency fund, insurance needs ===== */
+.calc-field select {
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--text);
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  padding: 11px 12px;
+  min-width: 0;
+}
+.calc-form-2,
+.calc-results-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.calc-results-small .calc-number {
+  font-size: 20px;
+}
+.calc-gap {
+  margin: 4px 0 0;
+  font-size: 14px;
+}
+@media (max-width: 760px) {
+  .calc-form-2 {
+    grid-template-columns: 1fr;
+  }
+  .calc-results-2 {
+    grid-template-columns: 1fr;
+  }
+}

@@ -188,6 +188,151 @@
         <p class="calc-small">Fees are taken off the return each year, and the return is assumed to be the same every year. Check a fund's total yearly cost, including platform fees, not just the headline fee. <a class="glossary-link" href="lesson.html?id=fees">Level: Fees matter more than you think →</a></p>
       </section>
 
+      <!-- ===== 4. CPF contributions =====
+           Rates checked 6 Dec 2026 against CPF Board: contribution rate table and allocation rate table from
+           1 January 2026 (private sector, Singapore Citizens and 3rd-year+ PRs), OW ceiling $8,000, rounding rules. -->
+      <section class="card calc-card" aria-labelledby="cpf-title">
+        <h2 id="cpf-title" class="calc-title">CPF contributions</h2>
+        <p class="calc-intro">See how much of a monthly salary goes into CPF, who pays it, and which accounts it goes to.</p>
+
+        <form id="cpf-form" class="calc-form calc-form-2" onsubmit="return false">
+          <label class="calc-field">
+            <span>Monthly salary before CPF (S$)</span>
+            <input id="cpf-wage" type="number" inputmode="decimal" min="0" max="100000" step="100" value="3000">
+          </label>
+          <label class="calc-field">
+            <span>Your age</span>
+            <select id="cpf-age">
+              <option value="0">35 and below</option>
+              <option value="1">Above 35 to 45</option>
+              <option value="2">Above 45 to 50</option>
+              <option value="3">Above 50 to 55</option>
+              <option value="4">Above 55 to 60</option>
+              <option value="5">Above 60 to 65</option>
+              <option value="6">Above 65 to 70</option>
+              <option value="7">Above 70</option>
+            </select>
+          </label>
+        </form>
+
+        <div class="calc-results">
+          <div>
+            <p class="calc-label">You pay (from your salary)</p>
+            <p id="cpf-employee" class="calc-number">—</p>
+          </div>
+          <div>
+            <p class="calc-label">Your employer adds</p>
+            <p id="cpf-employer" class="calc-number">—</p>
+          </div>
+          <div>
+            <p class="calc-label">Total into your CPF</p>
+            <p id="cpf-total" class="calc-number up">—</p>
+          </div>
+        </div>
+
+        <div class="calc-results calc-results-small">
+          <div>
+            <p class="calc-label">Ordinary Account</p>
+            <p id="cpf-oa" class="calc-number">—</p>
+          </div>
+          <div>
+            <p id="cpf-sa-label" class="calc-label">Special Account</p>
+            <p id="cpf-sa" class="calc-number">—</p>
+          </div>
+          <div>
+            <p class="calc-label">MediSave Account</p>
+            <p id="cpf-ma" class="calc-number">—</p>
+          </div>
+        </div>
+
+        <p id="cpf-note" class="calc-note"></p>
+
+        <p class="calc-small">Uses CPF Board's rates from 1 January 2026 for Singapore Citizens and PRs from their 3rd year, working in the private sector. Bonuses, overtime above the ceiling and self-employment aren't included, and the rates for older workers change from 1 January 2027. For exact figures, use <a class="glossary-link" href="https://www.cpf.gov.sg/employer/employer-obligations/how-much-cpf-contributions-to-pay" target="_blank" rel="noopener">CPF Board's own calculator ↗</a>. <a class="glossary-link" href="lesson.html?id=cpf-basics">Level: CPF basics →</a></p>
+      </section>
+
+      <!-- ===== 5. Emergency fund =====
+           Rule of thumb checked 6 Dec 2026: MAS Basic Financial Planning Guide (at least 3 to 6 months of expenses). -->
+      <section class="card calc-card" aria-labelledby="ef-title">
+        <h2 id="ef-title" class="calc-title">Emergency fund</h2>
+        <p class="calc-intro">The Basic Financial Planning Guide from MAS and MoneySense suggests setting aside at least 3 to 6 months of expenses for emergencies. Work out your target and how long it could take.</p>
+
+        <form id="ef-form" class="calc-form" onsubmit="return false">
+          <label class="calc-field">
+            <span>Monthly expenses (S$)</span>
+            <input id="ef-expenses" type="number" inputmode="decimal" min="0" max="100000" step="50" value="1500">
+          </label>
+          <label class="calc-field">
+            <span>Months to cover</span>
+            <input id="ef-months" type="number" inputmode="numeric" min="1" max="24" step="1" value="6">
+          </label>
+          <label class="calc-field">
+            <span>Already saved (S$)</span>
+            <input id="ef-saved" type="number" inputmode="decimal" min="0" max="10000000" step="100" value="1000">
+          </label>
+          <label class="calc-field">
+            <span>Can save a month (S$)</span>
+            <input id="ef-monthly" type="number" inputmode="decimal" min="0" max="100000" step="50" value="300">
+          </label>
+        </form>
+
+        <div class="calc-results">
+          <div>
+            <p class="calc-label">Your target</p>
+            <p id="ef-target" class="calc-number">—</p>
+          </div>
+          <div>
+            <p class="calc-label">Still to save</p>
+            <p id="ef-gap" class="calc-number">—</p>
+          </div>
+          <div>
+            <p class="calc-label">Time to get there</p>
+            <p id="ef-time" class="calc-number up">—</p>
+          </div>
+        </div>
+
+        <p id="ef-note" class="calc-note"></p>
+
+        <p class="calc-small">Count the costs you can't skip: food, transport, phone, bills, insurance premiums and loan repayments. Keep this money somewhere safe and easy to reach, not invested in shares. <a class="glossary-link" href="lesson.html?id=emergency-fund">Level: Saving and your emergency fund →</a></p>
+      </section>
+
+      <!-- ===== 6. Insurance needs =====
+           Rules of thumb checked 6 Dec 2026: MAS Basic Financial Planning Guide (9× annual income for death and total
+           and permanent disability; 4× annual income for critical illness). -->
+      <section class="card calc-card" aria-labelledby="in-title">
+        <h2 id="in-title" class="calc-title">Insurance needs: a rough check</h2>
+        <p class="calc-intro">The Basic Financial Planning Guide gives two rules of thumb: cover of 9 times your yearly income for death and total and permanent disability (TPD), and 4 times for critical illness. See how your current cover compares.</p>
+
+        <form id="in-form" class="calc-form calc-form-6" onsubmit="return false">
+          <label class="calc-field">
+            <span>Yearly income (S$)</span>
+            <input id="in-income" type="number" inputmode="decimal" min="0" max="10000000" step="1000" value="48000">
+          </label>
+          <label class="calc-field">
+            <span>Current death / TPD cover (S$)</span>
+            <input id="in-death" type="number" inputmode="decimal" min="0" max="100000000" step="10000" value="0">
+          </label>
+          <label class="calc-field">
+            <span>Current critical illness cover (S$)</span>
+            <input id="in-ci" type="number" inputmode="decimal" min="0" max="100000000" step="10000" value="0">
+          </label>
+        </form>
+
+        <div class="calc-results calc-results-2">
+          <div>
+            <p class="calc-label">Death and TPD: rule of thumb (9×)</p>
+            <p id="in-death-need" class="calc-number">—</p>
+            <p id="in-death-gap" class="calc-gap"></p>
+          </div>
+          <div>
+            <p class="calc-label">Critical illness: rule of thumb (4×)</p>
+            <p id="in-ci-need" class="calc-number">—</p>
+            <p id="in-ci-gap" class="calc-gap"></p>
+          </div>
+        </div>
+
+        <p class="calc-small">A rule of thumb is a starting point, not a quote or a recommendation. What you need depends on things like who relies on your income, your debts and your savings. Count all the cover you already have, for example from a group policy at work. Compare policies on compareFIRST before you buy. <a class="glossary-link" href="lesson.html?id=insurance-how-much">Level: How much insurance you need →</a></p>
+      </section>
+
       <p class="learn-note">Calculators show how the maths works. They're not financial advice about what you personally should buy or sell.</p>
     </main>
 
