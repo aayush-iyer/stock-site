@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classes · The Trading Room</title>
+
+    <!-- Fonts: Cormorant Garamond (headings), Fraunces (numbers), Lato (text) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Fraunces:opsz,wght@9..144,400&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="theme.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-client.js" defer></script>
+    <script src="auth.js" defer></script>
+    <script src="sync.js" defer></script>
+    <script src="lessons.js" defer></script>
+    <script src="classes.js" defer></script>
+  </head>
+  <body>
+
+    <!-- ===== Top navigation bar ===== -->
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="index.html" class="logo">The Trading Room</a>
+        <nav class="nav" aria-label="Main">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="markets.html" class="nav-link">Markets</a>
+          <a href="portfolio.html" class="nav-link">Portfolio</a>
+          <a href="learn.html" class="nav-link">Learn</a>
+          <a href="challenges.html" class="nav-link">Challenges</a>
+          <button type="button" class="theme-toggle" aria-label="Switch theme">☀</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container classes-page">
+      <div class="markets-head">
+        <p class="label">Learn together</p>
+        <h1 class="greeting">Classes</h1>
+        <p class="markets-intro">A teacher, CCA leader or group of friends can start a class and share its 6-character code. Students join with the code. The teacher can then follow everyone's Learn progress, and the class gets its own monthly leaderboard.</p>
+      </div>
+
+      <!-- Shown when logged out -->
+      <section id="classes-logged-out" class="card class-card" hidden>
+        <h2 class="class-heading">Log in to use classes</h2>
+        <p>Classes need an account, so your progress can be shared with your teacher. <a href="login.html" class="card-link">Log in or sign up →</a></p>
+      </section>
+
+      <div id="classes-app" hidden>
+        <!-- Your classes (filled in by classes.js) -->
+        <section class="card class-card" aria-labelledby="my-classes-title">
+          <h2 id="my-classes-title" class="class-heading">Your classes</h2>
+          <div id="class-list" aria-live="polite"><p class="ch-status">Loading your classes…</p></div>
+        </section>
+
+        <!-- Join a class -->
+        <section class="card class-card" aria-labelledby="join-title">
+          <h2 id="join-title" class="class-heading">Join a class</h2>
+          <form id="join-form" class="auth-form" novalidate>
+            <div class="auth-field">
+              <label for="join-code">Class code from your teacher</label>
+              <input id="join-code" class="trade-input class-code-input" type="text" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. K7Q2MX" required>
+            </div>
+            <label class="toggle-row" for="join-consent">
+              <input type="checkbox" id="join-consent" required>
+              <span>
+                <strong>I understand what joining shares</strong><br>
+                <span class="auth-hint">Your teacher will see your display name, your Learn progress (levels and stars) and this month's practice Steadiness score. Classmates will see your display name and score on the class leaderboard. No one in the class sees your email, portfolio or trades. You can leave any time.</span>
+              </span>
+            </label>
+            <button type="submit" class="btn-gold trade-btn">Join class</button>
+            <p id="join-message" class="auth-message" role="status"></p>
+          </form>
+        </section>
+
+        <!-- Start a class -->
+        <section class="card class-card" aria-labelledby="create-title">
+          <h2 id="create-title" class="class-heading">Start a class</h2>
+          <p class="auth-hint class-hint">For teachers and group leaders. You'll get a code to share. You'll see each student's display name, Learn progress and this month's practice score, never their email, portfolio or trades. Up to 10 classes, 200 students each.</p>
+          <form id="create-form" class="auth-form" novalidate>
+            <div class="auth-field">
+              <label for="class-name">Class name</label>
+              <input id="class-name" class="trade-input" type="text" maxlength="60" autocomplete="off" placeholder="e.g. Sec 4 Finance CCA" required>
+            </div>
+            <button type="submit" class="btn-gold trade-btn">Create class</button>
+            <p id="create-message" class="auth-message" role="status"></p>
+          </form>
+        </section>
+
+        <p class="ch-status">Tip: use a nickname as your display name if you'd rather classmates didn't see your full name. Change it on your <a href="account.html" class="card-link">Account page</a>. More in our <a href="legal.html#privacy" class="card-link">privacy notice</a>.</p>
+      </div>
+    </main>
+
+  </body>
+</html>

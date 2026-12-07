@@ -3199,3 +3199,102 @@ canvas {
 .draft-banner strong { display: block; margin-bottom: 4px; }
 .draft-banner span { color: var(--text-muted); }
 .draft-banner a { color: var(--gold); }
+
+/* ===== Classes page (classes.html, classes.js) ===== */
+.classes-page {
+  max-width: 860px;
+}
+.class-card {
+  max-width: none;
+  margin: 0 0 24px;
+}
+.class-heading {
+  margin: 0 0 12px;
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  font-weight: 500;
+}
+.class-hint {
+  margin: 0 0 12px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.class-group {
+  margin: 20px 0 8px;
+}
+.class-group:first-child {
+  margin-top: 0;
+}
+.class-item {
+  padding: 16px 0;
+  border-top: 1px solid var(--border);
+}
+.class-name {
+  margin: 0 0 4px;
+  font-size: 1.1rem;
+  overflow-wrap: anywhere;
+}
+.class-role {
+  margin-left: 6px;
+  font-size: 12px;
+  vertical-align: middle;
+}
+.class-meta {
+  margin: 0 0 8px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+.class-code-row {
+  margin: 0 0 10px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+.class-code {
+  margin-left: 8px;
+  font-family: var(--font-number);
+  font-size: 1.4rem;
+  letter-spacing: 0.15em;
+  color: var(--gold);
+}
+.class-code-input {
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.class-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.class-confirm {
+  margin-top: 12px;
+}
+.class-message {
+  text-align: left;
+}
+.class-message:empty {
+  min-height: 0;
+  margin: 0;
+}
+.class-panel:not(:empty) {
+  margin-top: 12px;
+}
+.class-table td,
+.class-table th {
+  white-space: nowrap;
+}
+.class-remove {
+  margin: 0;
+  display: inline;
+}
+.class-me td {
+  background: var(--surface-raised);
+  font-weight: 700;
+}
+#classes-app .toggle-row {
+  margin: 4px 0 16px;
+}
+
+/* Dark theme: white text on the light-red danger button was too faint (2.4:1), so use dark text there */
+[data-theme="dark"] .btn-danger {
+  color: #2B0A0F;
+}
