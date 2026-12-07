@@ -3298,3 +3298,75 @@ canvas {
 [data-theme="dark"] .btn-danger {
   color: #2B0A0F;
 }
+
+/* ===== Life path game (life-path.html, life-path.js) ===== */
+.life-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 24px;
+}
+.life-stats div {
+  padding: 10px 12px;
+  border-radius: var(--radius-control);
+  background: var(--surface-raised);
+}
+.life-stats dt {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.life-stats dd {
+  margin: 2px 0 0;
+  font-family: var(--font-number);
+  font-size: 18px;
+}
+.life-title {
+  margin-bottom: 14px;
+}
+.life-choices {
+  margin-top: 8px;
+}
+.quiz-option.life-picked {
+  border-color: var(--gold);
+  opacity: 1;
+}
+.life-learn {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+  margin: 0 0 16px;
+}
+.life-learn .label {
+  margin: 0;
+}
+.life-learn .card-link {
+  margin-top: 0;
+}
+.life-net {
+  line-height: 1.6;
+}
+.life-habits {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+}
+.life-habits li {
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+.life-kept span[aria-hidden] {
+  color: var(--gain);
+  font-weight: 700;
+}
+.life-missed {
+  color: var(--text-muted);
+}
+@media (max-width: 640px) {
+  .life-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
