@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Start Steady has moved</title>
+    <link rel="canonical" href="https://startsteady.github.io/">
+    <script>
+      // Send any old link to the same page at the new address, e.g. /stock-site/lesson.html?id=fees
+      const NEW_SITE = "https://startsteady.github.io";
+      const target = NEW_SITE + (location.pathname.replace(/^\/stock-site(?=\/|$)/, "") || "/") + location.search + location.hash;
+      location.replace(target);
+    </script>
+    <noscript><meta http-equiv="refresh" content="3; url=https://startsteady.github.io/"></noscript>
+    <style>
+      body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #1e0f1c; color: #f6e9f2; font: 18px/1.6 system-ui, sans-serif; }
+      main { max-width: 440px; padding: 24px; text-align: center; }
+      a { color: #e8c268; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Start Steady has moved</h1>
+      <p><a id="new-link" href="https://startsteady.github.io/">Go to startsteady.github.io</a></p>
+      <p>Log in there to get your saved progress. If you never made an account, you'll start fresh.</p>
+    </main>
+    <script>document.querySelector("#new-link").href = target;</script>
+  </body>
+</html>
